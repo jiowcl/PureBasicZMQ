@@ -1,22 +1,22 @@
-# PureBasicZMQ
+# PureBasicZMQ  
 
 ZMQ Wrapper for PureBasic Programming Language.
 
 ![GitHub](https://img.shields.io/github/license/jiowcl/PureBasicZMQ.svg)
 ![PureBasic](https://img.shields.io/badge/language-PureBasic-blue.svg)
 
-## Environment
+## Environment  
 
-- Windows 7 above (recommend)  
+- Windows 10 above (recommend)  
 - PureBasic 6.0 above (recommend)  
 - [ZeroMQ](https://github.com/zeromq)  
 
-## How to Build
+## How to Build  
 
-Building requires PureBasic Compiler and test under Windows 10.  
+Building requires PureBasic Compiler and test under Windows 11.  
 Module features require PureBasic 5.20 and above.
 
-## Example
+## Example  
 
 Publisher Server
 
@@ -120,12 +120,12 @@ If DllOpen(lpszLibZmqDll)
 EndIf
 ```
 
-## License
+## License  
 
-Copyright (c) 2017-2024 Ji-Feng Tsai.  
+Copyright (c) 2017-2026 Ji-Feng Tsai.  
 Code released under the MIT license.  
 
-## TODO
+## TODO  
 
 - More examples  
 
