@@ -16,7 +16,7 @@ PrototypeC ZmqThreadcloseFunc(thread.i)
 ; <summary>
 ; ZmqStopwatchStart
 ; </summary>
-; <param name="dllInstance"></param>
+; <param name="dllInstance">integer</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqStopwatchStart(dllInstance.i)
   Protected.i lResult
@@ -36,8 +36,8 @@ EndProcedure
 ; <summary>
 ; ZmqStopwatchIntermediate
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="watch"></param>
+; <param name="dllInstance">integer</param>
+; <param name="watch">integer</param>
 ; <returns>Returns long.</returns>
 Procedure.l ZmqStopwatchIntermediate(dllInstance.i, watch.i)
   Protected.l lResult
@@ -57,8 +57,8 @@ EndProcedure
 ; <summary>
 ; ZmqStopwatchStop
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="watch"></param>
+; <param name="dllInstance">integer</param>
+; <param name="watch">integer</param>
 ; <returns>Returns long.</returns>
 Procedure.l ZmqStopwatchStop(dllInstance.i, watch.i)
   Protected.l lResult
@@ -78,8 +78,8 @@ EndProcedure
 ; <summary>
 ; ZmqSleep
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="seconds"></param>
+; <param name="dllInstance">integer</param>
+; <param name="seconds">integer</param>
 ; <returns>Returns void.</returns>
 Procedure ZmqSleep(dllInstance.i, seconds.i)
   Protected.ZmqSleepFunc pFuncCall
@@ -96,9 +96,9 @@ EndProcedure
 ; <summary>
 ; ZmqThreadstart
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="*func"></param>
-; <param name="arg"></param>
+; <param name="dllInstance">integer</param>
+; <param name="*func">struct</param>
+; <param name="arg">integer</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqThreadstart(dllInstance.i, *func.ZmqThreadFnProc, arg.i)
   Protected.i lResult
@@ -118,8 +118,8 @@ EndProcedure
 ; <summary>
 ; ZmqThreadclose
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="thread"></param>
+; <param name="dllInstance">integer</param>
+; <param name="thread">integer</param>
 ; <returns>Returns void.</returns>
 Procedure ZmqThreadclose(dllInstance.i, thread.i)
   Protected.ZmqThreadcloseFunc pFuncCall

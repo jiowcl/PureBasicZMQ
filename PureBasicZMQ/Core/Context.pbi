@@ -15,7 +15,7 @@ PrototypeC.i ZmqCtxGetFunc(context.i, option.i)
 ; <summary>
 ; ZmqCtxNew
 ; </summary>
-; <param name="dllInstance"></param>
+; <param name="dllInstance">integer</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqCtxNew(dllInstance.i)
   Protected.i lResult
@@ -35,7 +35,7 @@ EndProcedure
 ; <summary>
 ; ZmqCtxTerm
 ; </summary>
-; <param name="dllInstance"></param>
+; <param name="dllInstance">integer</param>
 ; <param name="context"></param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqCtxTerm(dllInstance.i, context.i)
@@ -56,8 +56,8 @@ EndProcedure
 ; <summary>
 ; ZmqCtxShutdown
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="context"></param>
+; <param name="dllInstance">integer</param>
+; <param name="context">integer</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqCtxShutdown(dllInstance.i, context.i)
   Protected.i lResult
@@ -77,10 +77,10 @@ EndProcedure
 ; <summary>
 ; ZmqCtxSet
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="context"></param>
-; <param name="option"></param>
-; <param name="optval"></param>
+; <param name="dllInstance">integer</param>
+; <param name="context">integer</param>
+; <param name="option">integer</param>
+; <param name="optval">integer</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqCtxSet(dllInstance.i, context.i, option.i, optval.i)
   Protected.i lResult
@@ -100,9 +100,9 @@ EndProcedure
 ; <summary>
 ; ZmqCtxGet
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="context"></param>
-; <param name="option"></param>
+; <param name="dllInstance">integer</param>
+; <param name="context">integer</param>
+; <param name="option">integer</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqCtxGet(dllInstance.i, context.i, option.i)
   Protected.i lResult

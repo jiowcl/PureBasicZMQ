@@ -24,7 +24,7 @@ PrototypeC.i ZmqMsgGetsFunc(*msg.ZmqMsgT, property.p-Ascii)
 ; <summary>
 ; ZmqMsgInit
 ; </summary>
-; <param name="dllInstance"></param>
+; <param name="dllInstance">integer</param>
 ; <param name="*msg"></param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgInit(dllInstance.i, *msg.ZmqMsgT)
@@ -45,9 +45,9 @@ EndProcedure
 ; <summary>
 ; ZmqMsgInitSize
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="*msg"></param>
-; <param name="size"></param>
+; <param name="dllInstance">integer</param>
+; <param name="*msg">struct</param>
+; <param name="size">integer</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgInitSize(dllInstance.i, *msg.ZmqMsgT, size.i)
   Protected.i lResult
@@ -67,12 +67,12 @@ EndProcedure
 ; <summary>
 ; ZmqMsgInitData
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="*msg"></param>
-; <param name="vdata"></param>
-; <param name="size"></param>
-; <param name="*ffn"></param>
-; <param name="hint"></param>
+; <param name="dllInstance">integer</param>
+; <param name="*msg">struct</param>
+; <param name="vdata">integer</param>
+; <param name="size">integer</param>
+; <param name="*ffn">struct</param>
+; <param name="hint">integer</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgInitData(dllInstance.i, *msg.ZmqMsgT, vdata.i, size.i, *ffn.ZmqFreeFnProc, hint.i)
   Protected.i lResult
@@ -92,10 +92,10 @@ EndProcedure
 ; <summary>
 ; ZmqMsgSend
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="*msg"></param>
-; <param name="socket"></param>
-; <param name="flags"></param>
+; <param name="dllInstance">integer</param>
+; <param name="*msg">struct</param>
+; <param name="socket">integer</param>
+; <param name="flags">integer</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgSend(dllInstance.i, *msg.ZmqMsgT, socket.i, flags.i)
   Protected.i lResult
@@ -115,10 +115,10 @@ EndProcedure
 ; <summary>
 ; ZmqMsgRecv
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="*msg"></param>
-; <param name="socket"></param>
-; <param name="flags"></param>
+; <param name="dllInstance">integer</param>
+; <param name="*msg">struct</param>
+; <param name="socket">integer</param>
+; <param name="flags">integer</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgRecv(dllInstance.i, *msg.ZmqMsgT, socket.i, flags.i)
   Protected.i lResult
@@ -138,8 +138,8 @@ EndProcedure
 ; <summary>
 ; ZmqMsgClose
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="*msg"></param>
+; <param name="dllInstance">integer</param>
+; <param name="*msg">struct</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgClose(dllInstance.i, *msg.ZmqMsgT)
   Protected.i lResult
@@ -159,9 +159,9 @@ EndProcedure
 ; <summary>
 ; ZmqMsgMove
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="*destmsg"></param>
-; <param name="*srcmsg"></param>
+; <param name="dllInstance">integer</param>
+; <param name="*destmsg">struct</param>
+; <param name="*srcmsg">struct</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgMove(dllInstance.i, *destmsg.ZmqMsgT, *srcmsg.ZmqMsgT)
   Protected.i lResult
@@ -181,9 +181,9 @@ EndProcedure
 ; <summary>
 ; ZmqMsgCopy
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="*destmsg"></param>
-; <param name="*srcmsg"></param>
+; <param name="dllInstance">integer</param>
+; <param name="*destmsg">struct</param>
+; <param name="*srcmsg">struct</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgCopy(dllInstance.i, *destmsg.ZmqMsgT, *srcmsg.ZmqMsgT)
   Protected.i lResult
@@ -203,8 +203,8 @@ EndProcedure
 ; <summary>
 ; ZmqMsgData
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="*msg"></param>
+; <param name="dllInstance">integer</param>
+; <param name="*msg">struct</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgData(dllInstance.i, *msg.ZmqMsgT)
   Protected.i lResult
@@ -224,8 +224,8 @@ EndProcedure
 ; <summary>
 ; ZmqMsgSize
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="*msg"></param>
+; <param name="dllInstance">integer</param>
+; <param name="*msg">struct</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgSize(dllInstance.i, *msg.ZmqMsgT)
   Protected.i lResult
@@ -245,8 +245,8 @@ EndProcedure
 ; <summary>
 ; ZmqMsgMore
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="*msg"></param>
+; <param name="dllInstance">integer</param>
+; <param name="*msg">struct</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgMore(dllInstance.i, *msg.ZmqMsgT)
   Protected.i lResult
@@ -266,9 +266,9 @@ EndProcedure
 ; <summary>
 ; ZmqMsgGet
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="*msg"></param>
-; <param name="property"></param>
+; <param name="dllInstance">integer</param>
+; <param name="*msg">struct</param>
+; <param name="property">integer</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgGet(dllInstance.i, *msg.ZmqMsgT, property.i)
   Protected.i lResult
@@ -288,10 +288,10 @@ EndProcedure
 ; <summary>
 ; ZmqMsgSet
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="*msg"></param>
-; <param name="property"></param>
-; <param name="optval"></param>
+; <param name="dllInstance">integer</param>
+; <param name="*msg">struct</param>
+; <param name="property">integer</param>
+; <param name="optval">integer</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgSet(dllInstance.i, *msg.ZmqMsgT, property.i, optval.i)
   Protected.i lResult
@@ -311,9 +311,9 @@ EndProcedure
 ; <summary>
 ; ZmqMsgGets
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="*msg"></param>
-; <param name="property"></param>
+; <param name="dllInstance">integer</param>
+; <param name="*msg">struct</param>
+; <param name="property">string</param>
 ; <returns>Returns string.</returns>
 Procedure.s ZmqMsgGets(dllInstance.i, *msg.ZmqMsgT, property.s)
   Protected.s lResult

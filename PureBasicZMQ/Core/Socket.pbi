@@ -22,9 +22,9 @@ PrototypeC.i ZmqCloseFunc(socket.i)
 ; <summary>
 ; ZmqSocket
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="s"></param>
-; <param name="type"></param>
+; <param name="dllInstance">integer</param>
+; <param name="s">integer</param>
+; <param name="type">integer</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqSocket(dllInstance.i, s.i, type.i)
   Protected.i lResult
@@ -44,10 +44,10 @@ EndProcedure
 ; <summary>
 ; ZmqSocketMonitor
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="socket"></param>
-; <param name="addr"></param>
-; <param name="events"></param>
+; <param name="dllInstance">integer</param>
+; <param name="socket">integer</param>
+; <param name="addr">string</param>
+; <param name="events">integer</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqSocketMonitor(dllInstance.i, socket.i, addr.s, events.i)
   Protected.i lResult
@@ -67,9 +67,9 @@ EndProcedure
 ; <summary>
 ; ZmqBind
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="socket"></param>
-; <param name="addr"></param>
+; <param name="dllInstance">integer</param>
+; <param name="socket">integer</param>
+; <param name="addr">string</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqBind(dllInstance.i, socket.i, addr.s)
   Protected.i lResult
@@ -89,9 +89,9 @@ EndProcedure
 ; <summary>
 ; ZmqUnBind
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="socket"></param>
-; <param name="addr"></param>
+; <param name="dllInstance">integer</param>
+; <param name="socket">integer</param>
+; <param name="addr">string</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqUnBind(dllInstance.i, socket.i, addr.s)
   Protected.i lResult
@@ -111,11 +111,11 @@ EndProcedure
 ; <summary>
 ; ZmqRecv
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="socket"></param>
-; <param name="buf"></param>
-; <param name="len"></param>
-; <param name="flags"></param>
+; <param name="dllInstance">integer</param>
+; <param name="socket">integer</param>
+; <param name="buf">pointer</param>
+; <param name="len">integer</param>
+; <param name="flags">integer</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqRecv(dllInstance.i, socket.i, *buf.String, len.i, flags.i)
   Protected.i lResult
@@ -135,11 +135,11 @@ EndProcedure
 ; <summary>
 ; ZmqSend
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="socket"></param>
-; <param name="buf"></param>
-; <param name="len"></param>
-; <param name="flags"></param>
+; <param name="dllInstance">integer</param>
+; <param name="socket">integer</param>
+; <param name="buf">string</param>
+; <param name="len">integer</param>
+; <param name="flags">integer</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqSend(dllInstance.i, socket.i, buf.s, len.i, flags.i)
   Protected.i lResult
@@ -159,11 +159,11 @@ EndProcedure
 ; <summary>
 ; ZmqSendConst
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="socket"></param>
-; <param name="buf"></param>
-; <param name="len"></param>
-; <param name="flags"></param>
+; <param name="dllInstance">integer</param>
+; <param name="socket">integer</param>
+; <param name="buf">string</param>
+; <param name="len">integer</param>
+; <param name="flags">integer</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqSendConst(dllInstance.i, socket.i, buf.s, len.i, flags.i)
   Protected.i lResult
@@ -183,9 +183,9 @@ EndProcedure
 ; <summary>
 ; ZmqConnect
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="socket"></param>
-; <param name="addr"></param>
+; <param name="dllInstance">integer</param>
+; <param name="socket">integer</param>
+; <param name="addr">string</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqConnect(dllInstance.i, socket.i, addr.s)
   Protected.i lResult
@@ -205,9 +205,9 @@ EndProcedure
 ; <summary>
 ; ZmqDisConnect
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="socket"></param>
-; <param name="addr"></param>
+; <param name="dllInstance">integer</param>
+; <param name="socket">integer</param>
+; <param name="addr">string</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqDisConnect(dllInstance.i, socket.i, addr.s)
   Protected.i lResult
@@ -227,11 +227,11 @@ EndProcedure
 ; <summary>
 ; ZmqSetsockopt
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="socket"></param>
-; <param name="option"></param>
-; <param name="optval"></param>
-; <param name="optvallen"></param>
+; <param name="dllInstance">integer</param>
+; <param name="socket">integer</param>
+; <param name="option">integer</param>
+; <param name="optval">string</param>
+; <param name="optvallen">integer</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqSetsockopt(dllInstance.i, socket.i, option.i, optval.s, optvallen.i)
   Protected.i lResult
@@ -251,11 +251,11 @@ EndProcedure
 ; <summary>
 ; ZmqGetsockopt
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="socket"></param>
-; <param name="option"></param>
-; <param name="optval"></param>
-; <param name="optvallen"></param>
+; <param name="dllInstance">integer</param>
+; <param name="socket">integer</param>
+; <param name="option">integer</param>
+; <param name="optval">pointer</param>
+; <param name="optvallen">integer</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqGetsockopt(dllInstance.i, socket.i, option.i, *optval, optvallen.i)
   Protected.i lResult
@@ -275,7 +275,7 @@ EndProcedure
 ; <summary>
 ; ZmqClose
 ; </summary>
-; <param name="dllInstance"></param>
+; <param name="dllInstance">integer</param>
 ; <param name="socket"></param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqClose(dllInstance.i, socket.i)

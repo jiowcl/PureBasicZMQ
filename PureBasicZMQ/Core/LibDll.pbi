@@ -10,7 +10,7 @@ Declare.i ZmqDllClose(dllInstance.i)
 ; <summary>
 ; ZmqDllOpen
 ; </summary>
-; <param name="lpszDllPath"></param>
+; <param name="lpszDllPath">string</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqDllOpen(lpszDllPath.s)
   ProcedureReturn OpenLibrary(#PB_Any, lpszDllPath)
@@ -19,7 +19,7 @@ EndProcedure
 ; <summary>
 ; ZmqDllClose
 ; </summary>
-; <param name="dllInstance"></param>
+; <param name="dllInstance">integer</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqDllClose(dllInstance.i)
   If IsLibrary(dllInstance)

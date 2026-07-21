@@ -86,7 +86,7 @@ Module ZeroMQWrapper
   ; <summary>
   ; DllOpen
   ; </summary>
-  ; <param name="lpszDllPath"></param>
+  ; <param name="lpszDllPath">string</param>
   ; <returns>Returns integer.</returns>
   Procedure.i DllOpen(lpszDllPath.s)
     If IsLibrary(dllInstance)
@@ -101,7 +101,7 @@ Module ZeroMQWrapper
   ; <summary>
   ; DllClose
   ; </summary>
-  ; <param name="dllInstance"></param>
+  ; <param name="dllInstance">integer</param>
   ; <returns>Returns integer.</returns>
   Procedure.i DllClose()
     ProcedureReturn ZmqDllClose(dllInstance)
@@ -123,7 +123,7 @@ Module ZmqRuntime
   ; <summary>
   ; Strerror
   ; </summary>
-  ; <param name="errnum"></param>
+  ; <param name="errnum">integer</param>
   ; <returns>Returns string.</returns>
   Procedure.s Strerror(errnum.i)
     ProcedureReturn ZmqStrerror(ZeroMQWrapper::dllInstance, errnum)
@@ -132,9 +132,9 @@ Module ZmqRuntime
   ; <summary>
   ; Version
   ; </summary>
-  ; <param name="major"></param>
-  ; <param name="minor"></param>
-  ; <param name="patch"></param>
+  ; <param name="major">pointer</param>
+  ; <param name="minor">pointer</param>
+  ; <param name="patch">pointer</param>
   ; <returns>Returns void.</returns>
   Procedure Version(*major.Integer, *minor.Integer, *patch.Integer)
     ZmqVersion(ZeroMQWrapper::dllInstance, *major, *minor, *patch)
@@ -158,7 +158,7 @@ Module ZmqContext
   ; <summary>
   ; Term
   ; </summary>
-  ; <param name="context"></param>
+  ; <param name="context">integer</param>
   ; <returns>Returns integer.</returns>
   Procedure.i Term(context.i)
     ProcedureReturn ZmqCtxTerm(ZeroMQWrapper::dllInstance, context)
@@ -167,7 +167,7 @@ Module ZmqContext
   ; <summary>
   ; Shutdown
   ; </summary>
-  ; <param name="context"></param>
+  ; <param name="context">integer</param>
   ; <returns>Returns integer.</returns>
   Procedure.i Shutdown(context.i)
     ProcedureReturn ZmqCtxShutdown(ZeroMQWrapper::dllInstance, context)
@@ -176,9 +176,9 @@ Module ZmqContext
   ; <summary>
   ; Set
   ; </summary>
-  ; <param name="context"></param>
-  ; <param name="option"></param>
-  ; <param name="optval"></param>
+  ; <param name="context">integer</param>
+  ; <param name="option">integer</param>
+  ; <param name="optval">integer</param>
   ; <returns>Returns integer.</returns>
   Procedure.i Set(context.i, option.i, optval.i)
     ProcedureReturn ZmqCtxSet(ZeroMQWrapper::dllInstance, context, option, optval)
@@ -187,8 +187,8 @@ Module ZmqContext
   ; <summary>
   ; Get
   ; </summary>
-  ; <param name="context"></param>
-  ; <param name="option"></param>
+  ; <param name="context">integer</param>
+  ; <param name="option">integer</param>
   ; <returns>Returns integer.</returns>
   Procedure.i Get(context.i, option.i)
     ProcedureReturn ZmqCtxGet(ZeroMQWrapper::dllInstance, context, option)
@@ -204,8 +204,8 @@ Module ZmqSocket
   ; <summary>
   ; Socket
   ; </summary>
-  ; <param name="s"></param>
-  ; <param name="type"></param>
+  ; <param name="s">integer</param>
+  ; <param name="type">integer</param>
   ; <returns>Returns integer.</returns>
   Procedure.i Socket(s.i, type.i)
     ProcedureReturn ZmqSocket(ZeroMQWrapper::dllInstance, s, type)
@@ -214,9 +214,9 @@ Module ZmqSocket
   ; <summary>
   ; SocketMonitor
   ; </summary>
-  ; <param name="socket"></param>
-  ; <param name="addr"></param>
-  ; <param name="events"></param>
+  ; <param name="socket">integer</param>
+  ; <param name="addr">string</param>
+  ; <param name="events">integer</param>
   ; <returns>Returns integer.</returns>
   Procedure.i SocketMonitor(socket.i, addr.s, events.i)
     ProcedureReturn ZmqSocketMonitor(ZeroMQWrapper::dllInstance, socket, addr, events)
@@ -225,8 +225,8 @@ Module ZmqSocket
   ; <summary>
   ; Bind
   ; </summary>
-  ; <param name="socket"></param>
-  ; <param name="addr"></param>
+  ; <param name="socket">integer</param>
+  ; <param name="addr">string</param>
   ; <returns>Returns integer.</returns>
   Procedure.i Bind(socket.i, addr.s)
     ProcedureReturn ZmqBind(ZeroMQWrapper::dllInstance, socket, addr)
@@ -235,8 +235,8 @@ Module ZmqSocket
   ; <summary>
   ; UnBind
   ; </summary>
-  ; <param name="socket"></param>
-  ; <param name="addr"></param>
+  ; <param name="socket">integer</param>
+  ; <param name="addr">string</param>
   ; <returns>Returns integer.</returns>
   Procedure.i UnBind(socket.i, addr.s)
     ProcedureReturn ZmqUnBind(ZeroMQWrapper::dllInstance, socket, addr)
@@ -245,10 +245,10 @@ Module ZmqSocket
   ; <summary>
   ; Recv
   ; </summary>
-  ; <param name="socket"></param>
-  ; <param name="*buf"></param>
-  ; <param name="len"></param>
-  ; <param name="flags"></param>
+  ; <param name="socket">integer</param>
+  ; <param name="*buf">pointer</param>
+  ; <param name="len">integer</param>
+  ; <param name="flags">integer</param>
   ; <returns>Returns integer.</returns>
   Procedure.i Recv(socket.i, *buf, len.i, flags.i)
     ProcedureReturn ZmqRecv(ZeroMQWrapper::dllInstance, socket, *buf, len, flags)
@@ -257,10 +257,10 @@ Module ZmqSocket
   ; <summary>
   ; Send
   ; </summary>
-  ; <param name="socket"></param>
-  ; <param name="buf"></param>
-  ; <param name="len"></param>
-  ; <param name="flags"></param>
+  ; <param name="socket">integer</param>
+  ; <param name="buf">string</param>
+  ; <param name="len">integer</param>
+  ; <param name="flags">integer</param>
   ; <returns>Returns integer.</returns>
   Procedure.i Send(socket.i, buf.s, len.i, flags.i)
     ProcedureReturn ZmqSend(ZeroMQWrapper::dllInstance, socket, buf, len, flags)
@@ -269,10 +269,10 @@ Module ZmqSocket
   ; <summary>
   ; SendConst
   ; </summary>
-  ; <param name="socket"></param>
-  ; <param name="buf"></param>
-  ; <param name="len"></param>
-  ; <param name="flags"></param>
+  ; <param name="socket">integer</param>
+  ; <param name="buf">string</param>
+  ; <param name="len">integer</param>
+  ; <param name="flags">integer</param>
   ; <returns>Returns integer.</returns>
   Procedure.i SendConst(socket.i, buf.s, len.i, flags.i)
     ProcedureReturn ZmqSendConst(ZeroMQWrapper::dllInstance, socket, buf, len, flags)
@@ -281,8 +281,8 @@ Module ZmqSocket
   ; <summary>
   ; Connect
   ; </summary>
-  ; <param name="socket"></param>
-  ; <param name="addr"></param>
+  ; <param name="socket">integer</param>
+  ; <param name="addr">string</param>
   ; <returns>Returns integer.</returns>
   Procedure.i Connect(socket.i, addr.s)
     ProcedureReturn ZmqConnect(ZeroMQWrapper::dllInstance, socket, addr)
@@ -291,8 +291,8 @@ Module ZmqSocket
   ; <summary>
   ; DisConnect
   ; </summary>
-  ; <param name="socket"></param>
-  ; <param name="addr"></param>
+  ; <param name="socket">integer</param>
+  ; <param name="addr">string</param>
   ; <returns>Returns integer.</returns>
   Procedure.i DisConnect(socket.i, addr.s)
     ProcedureReturn ZmqDisConnect(ZeroMQWrapper::dllInstance, socket, addr)
@@ -301,10 +301,10 @@ Module ZmqSocket
   ; <summary>
   ; Setsockopt
   ; </summary>
-  ; <param name="socket"></param>
-  ; <param name="option"></param>
-  ; <param name="optval"></param>
-  ; <param name="optvallen"></param>
+  ; <param name="socket">integer</param>
+  ; <param name="option">integer</param>
+  ; <param name="optval">string</param>
+  ; <param name="optvallen">integer</param>
   ; <returns>Returns integer.</returns>
   Procedure.i Setsockopt(socket.i, option.i, optval.s, optvallen.i)
     ProcedureReturn ZmqSetsockopt(ZeroMQWrapper::dllInstance, socket, option, optval, optvallen)
@@ -313,10 +313,10 @@ Module ZmqSocket
   ; <summary>
   ; Getsockopt
   ; </summary>
-  ; <param name="socket"></param>
-  ; <param name="option"></param>
-  ; <param name="*optval"></param>
-  ; <param name="optvallen"></param>
+  ; <param name="socket">integer</param>
+  ; <param name="option">integer</param>
+  ; <param name="*optval">pointer</param>
+  ; <param name="optvallen">integer</param>
   ; <returns>Returns integer.</returns>
   Procedure.i Getsockopt(socket.i, option.i, *optval, optvallen.i)
     ProcedureReturn ZmqGetsockopt(ZeroMQWrapper::dllInstance, socket, option, *optval, optvallen)
@@ -325,7 +325,7 @@ Module ZmqSocket
   ; <summary>
   ; Close
   ; </summary>
-  ; <param name="socket"></param>
+  ; <param name="socket">integer</param>
   ; <returns>Returns integer.</returns>
   Procedure.i Close(socket.i)
     ProcedureReturn ZmqClose(ZeroMQWrapper::dllInstance, socket)
@@ -342,7 +342,7 @@ Module ZmqMsg
   ; <summary>
   ; Init
   ; </summary>
-  ; <param name="*msg"></param>
+  ; <param name="*msg">struct</param>
   ; <returns>Returns integer.</returns>
   Procedure.i Init(*msg.ZmqMsgT)
     ProcedureReturn ZmqMsgInit(ZeroMQWrapper::dllInstance, *msg)
@@ -351,8 +351,8 @@ Module ZmqMsg
   ; <summary>
   ; InitSize
   ; </summary>
-  ; <param name="*msg"></param>
-  ; <param name="size"></param>
+  ; <param name="*msg">struct</param>
+  ; <param name="size">integer</param>
   ; <returns>Returns integer.</returns>
   Procedure.i InitSize(*msg.ZmqMsgT, size.i) 
     ProcedureReturn ZmqMsgInitSize(ZeroMQWrapper::dllInstance, *msg, size)
@@ -361,11 +361,11 @@ Module ZmqMsg
   ; <summary>
   ; InitData
   ; </summary>
-  ; <param name="*msg"></param>
-  ; <param name="vdata"></param>
-  ; <param name="size"></param>
-  ; <param name="*ffn"></param>
-  ; <param name="hint"></param>
+  ; <param name="*msg">struct</param>
+  ; <param name="vdata">integer</param>
+  ; <param name="size">integer</param>
+  ; <param name="*ffn">struct</param>
+  ; <param name="hint">integer</param>
   ; <returns>Returns integer.</returns>
   Procedure.i InitData(*msg.ZmqMsgT, vdata.i, size.i, *ffn.ZmqFreeFnProc, hint.i) 
     ProcedureReturn ZmqMsgInitData(ZeroMQWrapper::dllInstance, *msg, vdata, size, *ffn, hint)
@@ -374,9 +374,9 @@ Module ZmqMsg
   ; <summary>
   ; Send
   ; </summary>
-  ; <param name="*msg"></param>
-  ; <param name="socket"></param>
-  ; <param name="flags"></param>
+  ; <param name="*msg">struct</param>
+  ; <param name="socket">integer</param>
+  ; <param name="flags">integer</param>
   ; <returns>Returns integer.</returns>
   Procedure.i Send(*msg.ZmqMsgT, socket.i, flags.i) 
     ProcedureReturn ZmqMsgSend(ZeroMQWrapper::dllInstance, *msg.ZmqMsgT, socket, flags)
@@ -385,9 +385,9 @@ Module ZmqMsg
   ; <summary>
   ; Recv
   ; </summary>
-  ; <param name="*msg"></param>
-  ; <param name="socket"></param>
-  ; <param name="flags"></param>
+  ; <param name="*msg">struct</param>
+  ; <param name="socket">integer</param>
+  ; <param name="flags">integer</param>
   ; <returns>Returns integer.</returns>
   Procedure.i Recv(*msg.ZmqMsgT, socket.i, flags.i) 
     ProcedureReturn ZmqMsgRecv(ZeroMQWrapper::dllInstance, *msg.ZmqMsgT, socket, flags)
@@ -396,7 +396,7 @@ Module ZmqMsg
   ; <summary>
   ; Close
   ; </summary>
-  ; <param name="*msg"></param>
+  ; <param name="*msg">struct</param>
   ; <returns>Returns integer.</returns>
   Procedure.i Close(*msg.ZmqMsgT) 
     ProcedureReturn ZmqMsgClose(ZeroMQWrapper::dllInstance, *msg.ZmqMsgT)
@@ -405,8 +405,8 @@ Module ZmqMsg
   ; <summary>
   ; Move
   ; </summary>
-  ; <param name="*destmsg"></param>
-  ; <param name="*srcmsg"></param>
+  ; <param name="*destmsg">struct</param>
+  ; <param name="*srcmsg">struct</param>
   ; <returns>Returns integer.</returns>
   Procedure.i Move(*destmsg.ZmqMsgT, *srcmsg.ZmqMsgT) 
     ProcedureReturn ZmqMsgMove(ZeroMQWrapper::dllInstance, *destmsg, *srcmsg)
@@ -415,8 +415,8 @@ Module ZmqMsg
   ; <summary>
   ; Copy
   ; </summary>
-  ; <param name="*destmsg"></param>
-  ; <param name="*srcmsg"></param>
+  ; <param name="*destmsg">struct</param>
+  ; <param name="*srcmsg">struct</param>
   ; <returns>Returns integer.</returns>
   Procedure.i Copy(*destmsg.ZmqMsgT, *srcmsg.ZmqMsgT) 
     ProcedureReturn ZmqMsgCopy(ZeroMQWrapper::dllInstance, *destmsg, *srcmsg)
@@ -425,7 +425,7 @@ Module ZmqMsg
   ; <summary>
   ; ZData
   ; </summary>
-  ; <param name="*msg"></param>
+  ; <param name="*msg">struct</param>
   ; <returns>Returns integer.</returns>
   Procedure.i ZData(*msg.ZmqMsgT) 
     ProcedureReturn ZmqMsgData(ZeroMQWrapper::dllInstance, *msg)
@@ -434,7 +434,7 @@ Module ZmqMsg
   ; <summary>
   ; Size
   ; </summary>
-  ; <param name="*msg"></param>
+  ; <param name="*msg">struct</param>
   ; <returns>Returns integer.</returns>
   Procedure.i Size(*msg.ZmqMsgT) 
     ProcedureReturn ZmqMsgSize(ZeroMQWrapper::dllInstance, *msg)
@@ -443,7 +443,7 @@ Module ZmqMsg
   ; <summary>
   ; More
   ; </summary>
-  ; <param name="*msg"></param>
+  ; <param name="*msg">struct</param>
   ; <returns>Returns integer.</returns>
   Procedure.i More(*msg.ZmqMsgT) 
     ProcedureReturn ZmqMsgMore(ZeroMQWrapper::dllInstance, *msg)
@@ -452,7 +452,7 @@ Module ZmqMsg
   ; <summary>
   ; Get
   ; </summary>
-  ; <param name="*msg"></param>
+  ; <param name="*msg">struct</param>
   ; <param name="property"></param>
   ; <returns>Returns integer.</returns>
   Procedure.i Get(*msg.ZmqMsgT, property.i) 
@@ -462,9 +462,9 @@ Module ZmqMsg
   ; <summary>
   ; Set
   ; </summary>
-  ; <param name="*msg"></param>
-  ; <param name="property"></param>
-  ; <param name="optval"></param>
+  ; <param name="*msg">struct</param>
+  ; <param name="property">integer</param>
+  ; <param name="optval">integer</param>
   ; <returns>Returns integer.</returns>
   Procedure.i Set(*msg.ZmqMsgT, property.i, optval.i)
     ProcedureReturn ZmqMsgSet(ZeroMQWrapper::dllInstance, *msg, property, optval)
@@ -473,8 +473,8 @@ Module ZmqMsg
   ; <summary>
   ; Gets
   ; </summary>
-  ; <param name="*msg"></param>
-  ; <param name="property"></param>
+  ; <param name="*msg">struct</param>
+  ; <param name="property">string</param>
   ; <returns>Returns string.</returns>
   Procedure.s Gets(*msg.ZmqMsgT, property.s) 
     ProcedureReturn ZmqMsgGets(ZeroMQWrapper::dllInstance, *msg, property)
@@ -498,7 +498,7 @@ Module ZmqHelper
   ; <summary>
   ; StopwatchIntermediate
   ; </summary>
-  ; <param name="watch_"></param>
+  ; <param name="watch_">integer</param>
   ; <returns>Returns long.</returns>
   Procedure.l StopwatchIntermediate(watch_.i)
     ProcedureReturn ZmqStopwatchIntermediate(ZeroMQWrapper::dllInstance, watch_)
@@ -507,7 +507,7 @@ Module ZmqHelper
   ; <summary>
   ; StopwatchStop
   ; </summary>
-  ; <param name="watch_"></param>
+  ; <param name="watch_">integer</param>
   ; <returns>Returns long.</returns>
   Procedure.l StopwatchStop(watch_.i)
     ProcedureReturn ZmqStopwatchStop(ZeroMQWrapper::dllInstance, watch_)
@@ -516,7 +516,7 @@ Module ZmqHelper
   ; <summary>
   ; Sleep
   ; </summary>
-  ; <param name="seconds_"></param>
+  ; <param name="seconds_">integer</param>
   ; <returns>Returns void.</returns>
   Procedure Sleep(seconds_.i)
     ZmqSleep(ZeroMQWrapper::dllInstance, seconds_)
@@ -525,8 +525,8 @@ Module ZmqHelper
   ; <summary>
   ; Threadstart
   ; </summary>
-  ; <param name="*func_"></param>
-  ; <param name="arg_"></param>
+  ; <param name="*func_">struct</param>
+  ; <param name="arg_">integer</param>
   ; <returns>Returns integer.</returns>
   Procedure.i Threadstart(*func_.ZmqThreadFnProc, arg_.i)
     ProcedureReturn ZmqThreadstart(ZeroMQWrapper::dllInstance, *func_, arg_)
@@ -535,7 +535,7 @@ Module ZmqHelper
   ; <summary>
   ; Threadclose
   ; </summary>
-  ; <param name="thread_"></param>
+  ; <param name="thread_">integer</param>
   ; <returns>Returns void.</returns>
   Procedure Threadclose(thread_.i)
     ZmqThreadclose(ZeroMQWrapper::dllInstance, thread_)

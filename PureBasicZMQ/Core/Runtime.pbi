@@ -13,7 +13,7 @@ PrototypeC ZmqVersionFunc(*major.Integer, *minor.Integer, *patch.Integer)
 ; <summary>
 ; ZmqErrno
 ; </summary>
-; <param name="dllInstance"></param>
+; <param name="dllInstance">integer</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqErrno(dllInstance.i)
   Protected.i lResult
@@ -33,8 +33,8 @@ EndProcedure
 ; <summary>
 ; ZmqStrerror
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="errnum"></param>
+; <param name="dllInstance">integer</param>
+; <param name="errnum">integer</param>
 ; <returns>Returns string.</returns>
 Procedure.s ZmqStrerror(dllInstance.i, errnum.i)
   Protected.s lResult
@@ -54,10 +54,10 @@ EndProcedure
 ; <summary>
 ; ZmqVersion
 ; </summary>
-; <param name="dllInstance"></param>
-; <param name="major"></param>
-; <param name="minor"></param>
-; <param name="patch"></param>
+; <param name="dllInstance">integer</param>
+; <param name="major">pointer</param>
+; <param name="minor">pointer</param>
+; <param name="patch">pointer</param>
 ; <returns>Returns void.</returns>
 Procedure ZmqVersion(dllInstance.i, *major.Integer, *minor.Integer, *patch.Integer)
   Protected.ZmqVersionFunc pFuncCall
