@@ -20,6 +20,7 @@ DeclareModule ZmqRuntime
   Declare.i Errno()
   Declare.s Strerror(errnum.i)
   Declare Version(*major.Integer, *minor.Integer, *patch.Integer)
+  Declare.i Has(capability.s)
 EndDeclareModule
 
 ; Declare Module ZmqContext
@@ -39,12 +40,18 @@ DeclareModule ZmqSocket
   Declare.i UnBind(socket.i, addr.s)
   Declare.i Recv(socket.i, *buf, len.i, flags.i)
   Declare.i Send(socket.i, buf.s, len.i, flags.i)
+  Declare.i SendConst(socket.i, buf.s, len.i, flags.i)
+  Declare.i SendBuffer(socket.i, *buf, len.i, flags.i)
+  Declare.i SendConstBuffer(socket.i, *buf, len.i, flags.i)
   Declare.i Connect(socket.i, addr.s)
   Declare.i DisConnect(socket.i, addr.s)
   Declare.i Setsockopt(socket.i, option.i, optval.s, optvallen.i)
-  Declare.i Getsockopt(socket.i, option.i, *optval, optvallen.i)
+  Declare.i SetsockoptPtr(socket.i, option.i, *optval, optvallen.i)
+  Declare.i SetsockoptInt(socket.i, option.i, optval.i)
+  Declare.i Getsockopt(socket.i, option.i, *optval, *optvallen)
+  Declare.i GetsockoptInt(socket.i, option.i, *optval.Long)
   Declare.i Close(socket.i)
-EndDeclareModule  
+EndDeclareModule
 
 ; Declare Module ZmqMsg
 DeclareModule ZmqMsg
@@ -64,7 +71,20 @@ DeclareModule ZmqMsg
   Declare.i Get(*msg.ZmqMsgT, property.i)
   Declare.i Set(*msg.ZmqMsgT, property.i, optval.i)
   Declare.s Gets(*msg.ZmqMsgT, property.s)
-EndDeclareModule   
+EndDeclareModule
+
+; Declare Module ZmqPoll
+DeclareModule ZmqPoll
+  IncludeFile "Enums.pbi"
+  
+  Declare.i Poll(*items.ZmqPollItemT, nitems.i, timeout.l)
+EndDeclareModule
+
+; Declare Module ZmqProxy
+DeclareModule ZmqProxy
+  Declare.i Proxy(frontend.i, backend.i, capture.i)
+  Declare.i Steerable(frontend.i, backend.i, capture.i, control.i)
+EndDeclareModule
 
 ; Declare Module ZmqHelper
 DeclareModule ZmqHelper
@@ -77,7 +97,7 @@ DeclareModule ZmqHelper
   Declare Sleep(seconds_.i)
   Declare.i Threadstart(*func_.ZmqThreadFnProc, arg_.i)
   Declare Threadclose(thread_.i)
-EndDeclareModule  
+EndDeclareModule
 
 ; Module ZeroMQWrapper
 Module ZeroMQWrapper
@@ -139,7 +159,16 @@ Module ZmqRuntime
   Procedure Version(*major.Integer, *minor.Integer, *patch.Integer)
     ZmqVersion(ZeroMQWrapper::dllInstance, *major, *minor, *patch)
   EndProcedure
-EndModule  
+  
+  ; <summary>
+  ; Has
+  ; </summary>
+  ; <param name="capability">string</param>
+  ; <returns>Returns integer.</returns>
+  Procedure.i Has(capability.s)
+    ProcedureReturn ZmqHas(ZeroMQWrapper::dllInstance, capability)
+  EndProcedure
+EndModule
 
 ; Module ZmqContext
 Module ZmqContext
@@ -279,6 +308,30 @@ Module ZmqSocket
   EndProcedure
   
   ; <summary>
+  ; SendBuffer
+  ; </summary>
+  ; <param name="socket">integer</param>
+  ; <param name="*buf">pointer</param>
+  ; <param name="len">integer</param>
+  ; <param name="flags">integer</param>
+  ; <returns>Returns integer.</returns>
+  Procedure.i SendBuffer(socket.i, *buf, len.i, flags.i)
+    ProcedureReturn ZmqSendBuffer(ZeroMQWrapper::dllInstance, socket, *buf, len, flags)
+  EndProcedure
+  
+  ; <summary>
+  ; SendConstBuffer
+  ; </summary>
+  ; <param name="socket">integer</param>
+  ; <param name="*buf">pointer</param>
+  ; <param name="len">integer</param>
+  ; <param name="flags">integer</param>
+  ; <returns>Returns integer.</returns>
+  Procedure.i SendConstBuffer(socket.i, *buf, len.i, flags.i)
+    ProcedureReturn ZmqSendConstBuffer(ZeroMQWrapper::dllInstance, socket, *buf, len, flags)
+  EndProcedure
+  
+  ; <summary>
   ; Connect
   ; </summary>
   ; <param name="socket">integer</param>
@@ -308,7 +361,30 @@ Module ZmqSocket
   ; <returns>Returns integer.</returns>
   Procedure.i Setsockopt(socket.i, option.i, optval.s, optvallen.i)
     ProcedureReturn ZmqSetsockopt(ZeroMQWrapper::dllInstance, socket, option, optval, optvallen)
-  EndProcedure  
+  EndProcedure
+  
+  ; <summary>
+  ; SetsockoptPtr
+  ; </summary>
+  ; <param name="socket">integer</param>
+  ; <param name="option">integer</param>
+  ; <param name="*optval">pointer</param>
+  ; <param name="optvallen">integer</param>
+  ; <returns>Returns integer.</returns>
+  Procedure.i SetsockoptPtr(socket.i, option.i, *optval, optvallen.i)
+    ProcedureReturn ZmqSetsockoptPtr(ZeroMQWrapper::dllInstance, socket, option, *optval, optvallen)
+  EndProcedure
+  
+  ; <summary>
+  ; SetsockoptInt
+  ; </summary>
+  ; <param name="socket">integer</param>
+  ; <param name="option">integer</param>
+  ; <param name="optval">integer</param>
+  ; <returns>Returns integer.</returns>
+  Procedure.i SetsockoptInt(socket.i, option.i, optval.i)
+    ProcedureReturn ZmqSetsockoptInt(ZeroMQWrapper::dllInstance, socket, option, optval)
+  EndProcedure
   
   ; <summary>
   ; Getsockopt
@@ -316,10 +392,21 @@ Module ZmqSocket
   ; <param name="socket">integer</param>
   ; <param name="option">integer</param>
   ; <param name="*optval">pointer</param>
-  ; <param name="optvallen">integer</param>
+  ; <param name="*optvallen">pointer</param>
   ; <returns>Returns integer.</returns>
-  Procedure.i Getsockopt(socket.i, option.i, *optval, optvallen.i)
-    ProcedureReturn ZmqGetsockopt(ZeroMQWrapper::dllInstance, socket, option, *optval, optvallen)
+  Procedure.i Getsockopt(socket.i, option.i, *optval, *optvallen)
+    ProcedureReturn ZmqGetsockopt(ZeroMQWrapper::dllInstance, socket, option, *optval, *optvallen)
+  EndProcedure
+  
+  ; <summary>
+  ; GetsockoptInt
+  ; </summary>
+  ; <param name="socket">integer</param>
+  ; <param name="option">integer</param>
+  ; <param name="*optval">pointer</param>
+  ; <returns>Returns integer.</returns>
+  Procedure.i GetsockoptInt(socket.i, option.i, *optval.Long)
+    ProcedureReturn ZmqGetsockoptInt(ZeroMQWrapper::dllInstance, socket, option, *optval)
   EndProcedure
   
   ; <summary>
@@ -329,7 +416,7 @@ Module ZmqSocket
   ; <returns>Returns integer.</returns>
   Procedure.i Close(socket.i)
     ProcedureReturn ZmqClose(ZeroMQWrapper::dllInstance, socket)
-  EndProcedure  
+  EndProcedure
 EndModule
 
 ; Module ZmqMsg
@@ -479,7 +566,55 @@ Module ZmqMsg
   Procedure.s Gets(*msg.ZmqMsgT, property.s) 
     ProcedureReturn ZmqMsgGets(ZeroMQWrapper::dllInstance, *msg, property)
   EndProcedure
-EndModule  
+EndModule
+
+; Module ZmqPoll
+Module ZmqPoll
+  IncludeFile "Poll.pbi"
+  
+  UseModule ZeroMQWrapper
+  
+  ; <summary>
+  ; Poll
+  ; </summary>
+  ; <param name="*items">struct</param>
+  ; <param name="nitems">integer</param>
+  ; <param name="timeout">long</param>
+  ; <returns>Returns integer.</returns>
+  Procedure.i Poll(*items.ZmqPollItemT, nitems.i, timeout.l)
+    ProcedureReturn ZmqPoll(ZeroMQWrapper::dllInstance, *items, nitems, timeout)
+  EndProcedure
+EndModule
+
+; Module ZmqProxy
+Module ZmqProxy
+  IncludeFile "Proxy.pbi"
+  
+  UseModule ZeroMQWrapper
+  
+  ; <summary>
+  ; Proxy
+  ; </summary>
+  ; <param name="frontend">integer</param>
+  ; <param name="backend">integer</param>
+  ; <param name="capture">integer</param>
+  ; <returns>Returns integer.</returns>
+  Procedure.i Proxy(frontend.i, backend.i, capture.i)
+    ProcedureReturn ZmqProxy(ZeroMQWrapper::dllInstance, frontend, backend, capture)
+  EndProcedure
+  
+  ; <summary>
+  ; Steerable
+  ; </summary>
+  ; <param name="frontend">integer</param>
+  ; <param name="backend">integer</param>
+  ; <param name="capture">integer</param>
+  ; <param name="control">integer</param>
+  ; <returns>Returns integer.</returns>
+  Procedure.i Steerable(frontend.i, backend.i, capture.i, control.i)
+    ProcedureReturn ZmqProxySteerable(ZeroMQWrapper::dllInstance, frontend, backend, capture, control)
+  EndProcedure
+EndModule
 
 ; Module ZmqHelper
 Module ZmqHelper

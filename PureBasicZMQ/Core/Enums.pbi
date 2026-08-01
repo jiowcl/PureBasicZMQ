@@ -6,7 +6,7 @@
 ; Version Macros for Compile-time API Version Detection 
 #ZMQ_VERSION_MAJOR = 4
 #ZMQ_VERSION_MINOR = 3
-#ZMQ_VERSION_PATCH = 4
+#ZMQ_VERSION_PATCH = 6
 
 ; Socket Types
 #ZMQ_PAIR   = 0
@@ -126,6 +126,22 @@
 #ZMQ_DONTWAIT = 1
 #ZMQ_SNDMORE  = 2
 
+; I/O Multiplexing
+#ZMQ_POLLIN  = 1
+#ZMQ_POLLOUT = 2
+#ZMQ_POLLERR = 4
+#ZMQ_POLLPRI = 8
+
+#ZMQ_POLLITEMS_DFLT = 16
+
+; Deprecated Aliases
+#ZMQ_STREAMER  = 1
+#ZMQ_FORWARDER = 2
+#ZMQ_QUEUE     = 3
+
+; Capability Probe
+#ZMQ_HAS_CAPABILITIES = 1
+
 ; Socket Transport Events (TCP, IPC and TIPC only)
 #ZMQ_EVENT_CONNECTED       = $0001
 #ZMQ_EVENT_CONNECT_DELAYED = $0002
@@ -226,13 +242,26 @@ Structure ZmqMsgT
   _.b[64]
 EndStructure
 
+; Poll Item Structure (matches libzmq zmq_pollitem_t on Windows)
+Structure ZmqPollItemT
+  *socket
+  fd.i
+  events.w
+  revents.w
+  CompilerIf #PB_Compiler_Processor = #PB_Processor_x64
+    _padding.b[4]
+  CompilerEndIf
+EndStructure
+
 ; Callback Function
 PrototypeC ZmqThreadFnProc(vData.i)
 PrototypeC ZmqFreeFnProc(vData.i, vHint.i)
-; IDE Options = PureBasic 5.72 (Windows - x64)
-; CursorPosition = 5
+; IDE Options = PureBasic 6.40 (Windows - x64)
+; CursorPosition = 8
 ; Folding = ----
+; Optimizer
 ; EnableXP
+; CompileSourceDirectory
 ; IncludeVersionInfo
 ; VersionField2 = Inwazy Technology
 ; VersionField3 = PureBasicZMQ

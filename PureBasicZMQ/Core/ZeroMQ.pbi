@@ -9,9 +9,9 @@ XIncludeFile "Runtime.pbi"
 XIncludeFile "Context.pbi"
 XIncludeFile "Socket.pbi"
 XIncludeFile "Msg.pbi"
+XIncludeFile "Poll.pbi"
+XIncludeFile "Proxy.pbi"
 XIncludeFile "Helper.pbi"
-
-; TODO
 ; IDE Options = PureBasic 5.72 (Windows - x64)
 ; CursorPosition = 10
 ; EnableXP

@@ -7,6 +7,7 @@
 PrototypeC.i ZmqErrnoFunc()
 PrototypeC.i ZmqStrerrorFunc(errnum.i)
 PrototypeC ZmqVersionFunc(*major.Integer, *minor.Integer, *patch.Integer)
+PrototypeC.i ZmqHasFunc(capability.p-Ascii)
 
 ; Zmq Function Declare
 
@@ -69,6 +70,27 @@ Procedure ZmqVersion(dllInstance.i, *major.Integer, *minor.Integer, *patch.Integ
       pFuncCall(*major, *minor, *patch)
     EndIf
   EndIf
+EndProcedure
+
+; <summary>
+; ZmqHas
+; </summary>
+; <param name="dllInstance">integer</param>
+; <param name="capability">string</param>
+; <returns>Returns integer.</returns>
+Procedure.i ZmqHas(dllInstance.i, capability.s)
+  Protected.i lResult
+  Protected.ZmqHasFunc pFuncCall
+  
+  If IsLibrary(dllInstance)
+    pFuncCall = GetFunction(dllInstance, "zmq_has")
+    
+    If pFuncCall > 0
+      lResult = pFuncCall(capability)
+    EndIf
+  EndIf
+  
+  ProcedureReturn lResult
 EndProcedure
 ; IDE Options = PureBasic 5.72 (Windows - x64)
 ; CursorPosition = 24
