@@ -142,6 +142,16 @@
 ; Capability Probe
 #ZMQ_HAS_CAPABILITIES = 1
 
+; Security Mechanisms
+#ZMQ_NULL   = 0
+#ZMQ_PLAIN  = 1
+#ZMQ_CURVE  = 2
+#ZMQ_GSSAPI = 3
+
+; CURVE Key Sizes
+#ZMQ_CURVE_KEYSIZE     = 32
+#ZMQ_CURVE_KEYSIZE_Z85 = 40
+
 ; Socket Transport Events (TCP, IPC and TIPC only)
 #ZMQ_EVENT_CONNECTED       = $0001
 #ZMQ_EVENT_CONNECT_DELAYED = $0002

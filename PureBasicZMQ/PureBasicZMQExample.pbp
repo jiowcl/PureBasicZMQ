@@ -7,7 +7,7 @@
   <section name="data">
     <explorer view="Example\" pattern="0"/>
     <log show="1"/>
-    <lastopen date="2026-08-01 18:26" user="使用者" host="DESKTOP-K1RBCTS"/>
+    <lastopen date="2026-08-01 22:50" user="使用者" host="DESKTOP-K1RBCTS"/>
   </section>
   <section name="files">
     <file name="Example\Module\Msg.pb">
@@ -105,6 +105,38 @@
     <file name="Example\Module\Proxy.pb">
       <config load="0" scan="1" panel="1" warn="1" lastopen="0" sortindex="999" panelstate="+++"/>
       <fingerprint md5="e0d96efc7452e6574904eeeb2a4508ab"/>
+    </file>
+    <file name="Example\Curve.pb">
+      <config load="0" scan="1" panel="1" warn="1" lastopen="0" sortindex="999" panelstate="++"/>
+      <fingerprint md5="d56e8ffe0a6e0d225500b6d778409714"/>
+    </file>
+    <file name="Example\CurveKeypair.pb">
+      <config load="0" scan="1" panel="1" warn="1" lastopen="0" sortindex="999" panelstate="++"/>
+      <fingerprint md5="4048104748fd59b3d0ee0322fade9ab0"/>
+    </file>
+    <file name="Example\Plain.pb">
+      <config load="0" scan="1" panel="1" warn="1" lastopen="0" sortindex="999" panelstate="++"/>
+      <fingerprint md5="d7c8a48d5de89f76d3534599917836ef"/>
+    </file>
+    <file name="Example\Z85.pb">
+      <config load="0" scan="1" panel="1" warn="1" lastopen="0" sortindex="999" panelstate="++"/>
+      <fingerprint md5="bcd8fbacb0fd72386edf07a42c06a455"/>
+    </file>
+    <file name="Example\Module\Curve.pb">
+      <config load="0" scan="1" panel="1" warn="1" lastopen="0" sortindex="999" panelstate="+++"/>
+      <fingerprint md5="59ec0129e15e3244c4cbed93b468f0df"/>
+    </file>
+    <file name="Example\Module\CurveKeypair.pb">
+      <config load="0" scan="1" panel="1" warn="1" lastopen="0" sortindex="999" panelstate="+++"/>
+      <fingerprint md5="5ff97f0a03f7928218be1b2cc5d22c1f"/>
+    </file>
+    <file name="Example\Module\Plain.pb">
+      <config load="0" scan="1" panel="1" warn="1" lastopen="0" sortindex="999" panelstate="+++"/>
+      <fingerprint md5="a0a8979abb91a50a19c8f7f9daae3209"/>
+    </file>
+    <file name="Example\Module\Z85.pb">
+      <config load="0" scan="1" panel="1" warn="1" lastopen="0" sortindex="999" panelstate="+++"/>
+      <fingerprint md5="674e29def6923061d53e80f3a37c72d2"/>
     </file>
   </section>
   <section name="targets">

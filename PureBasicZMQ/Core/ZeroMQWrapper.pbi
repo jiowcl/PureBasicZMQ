@@ -86,6 +86,19 @@ DeclareModule ZmqProxy
   Declare.i Steerable(frontend.i, backend.i, capture.i, control.i)
 EndDeclareModule
 
+; Declare Module ZmqSecurity
+DeclareModule ZmqSecurity
+  IncludeFile "Enums.pbi"
+  
+  Declare.i Z85Encode(*dest, *data, size.i)
+  Declare.i Z85Decode(*dest, string.s)
+  Declare.s Z85EncodeStr(*data, size.i)
+  Declare.i Z85DecodeStr(string.s, *dest, destSize.i)
+  Declare.i CurveKeypair(*z85Public, *z85Secret)
+  Declare.i CurvePublic(*z85Public, z85Secret.s)
+  Declare.s CurvePublicStr(z85Secret.s)
+EndDeclareModule
+
 ; Declare Module ZmqHelper
 DeclareModule ZmqHelper
   IncludeFile "Enums.pbi"
@@ -613,6 +626,84 @@ Module ZmqProxy
   ; <returns>Returns integer.</returns>
   Procedure.i Steerable(frontend.i, backend.i, capture.i, control.i)
     ProcedureReturn ZmqProxySteerable(ZeroMQWrapper::dllInstance, frontend, backend, capture, control)
+  EndProcedure
+EndModule
+
+; Module ZmqSecurity
+Module ZmqSecurity
+  IncludeFile "Security.pbi"
+  
+  UseModule ZeroMQWrapper
+  
+  ; <summary>
+  ; Z85Encode
+  ; </summary>
+  ; <param name="*dest">pointer</param>
+  ; <param name="*data">pointer</param>
+  ; <param name="size">integer</param>
+  ; <returns>Returns integer.</returns>
+  Procedure.i Z85Encode(*dest, *data, size.i)
+    ProcedureReturn ZmqZ85Encode(ZeroMQWrapper::dllInstance, *dest, *data, size)
+  EndProcedure
+  
+  ; <summary>
+  ; Z85Decode
+  ; </summary>
+  ; <param name="*dest">pointer</param>
+  ; <param name="string">string</param>
+  ; <returns>Returns integer.</returns>
+  Procedure.i Z85Decode(*dest, string.s)
+    ProcedureReturn ZmqZ85Decode(ZeroMQWrapper::dllInstance, *dest, string)
+  EndProcedure
+  
+  ; <summary>
+  ; Z85EncodeStr
+  ; </summary>
+  ; <param name="*data">pointer</param>
+  ; <param name="size">integer</param>
+  ; <returns>Returns string.</returns>
+  Procedure.s Z85EncodeStr(*data, size.i)
+    ProcedureReturn ZmqZ85EncodeStr(ZeroMQWrapper::dllInstance, *data, size)
+  EndProcedure
+  
+  ; <summary>
+  ; Z85DecodeStr
+  ; </summary>
+  ; <param name="string">string</param>
+  ; <param name="*dest">pointer</param>
+  ; <param name="destSize">integer</param>
+  ; <returns>Returns integer.</returns>
+  Procedure.i Z85DecodeStr(string.s, *dest, destSize.i)
+    ProcedureReturn ZmqZ85DecodeStr(ZeroMQWrapper::dllInstance, string, *dest, destSize)
+  EndProcedure
+  
+  ; <summary>
+  ; CurveKeypair
+  ; </summary>
+  ; <param name="*z85Public">pointer</param>
+  ; <param name="*z85Secret">pointer</param>
+  ; <returns>Returns integer.</returns>
+  Procedure.i CurveKeypair(*z85Public, *z85Secret)
+    ProcedureReturn ZmqCurveKeypair(ZeroMQWrapper::dllInstance, *z85Public, *z85Secret)
+  EndProcedure
+  
+  ; <summary>
+  ; CurvePublic
+  ; </summary>
+  ; <param name="*z85Public">pointer</param>
+  ; <param name="z85Secret">string</param>
+  ; <returns>Returns integer.</returns>
+  Procedure.i CurvePublic(*z85Public, z85Secret.s)
+    ProcedureReturn ZmqCurvePublic(ZeroMQWrapper::dllInstance, *z85Public, z85Secret)
+  EndProcedure
+  
+  ; <summary>
+  ; CurvePublicStr
+  ; </summary>
+  ; <param name="z85Secret">string</param>
+  ; <returns>Returns string.</returns>
+  Procedure.s CurvePublicStr(z85Secret.s)
+    ProcedureReturn ZmqCurvePublicStr(ZeroMQWrapper::dllInstance, z85Secret)
   EndProcedure
 EndModule
 
