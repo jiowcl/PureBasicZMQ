@@ -1,24 +1,7 @@
-﻿;--------------------------------------------------------------------------------------------
+;--------------------------------------------------------------------------------------------
 ;  Copyright (c) Ji-Feng Tsai. All rights reserved.
 ;  Code released under the MIT license.
 ;--------------------------------------------------------------------------------------------
-
-; Prototype Function
-PrototypeC.i ZmqSocketFunc(s.i, type.i)
-PrototypeC.i ZmqSocketMonitorFunc(socket.i, addr.p-Ascii, events.i)
-PrototypeC.i ZmqBindFunc(socket.i, addr.p-Ascii)
-PrototypeC.i ZmqUnBindFunc(socket.i, addr.p-Ascii)
-PrototypeC.i ZmqRecvFunc(socket.i, *buf, len.i, flags.i)
-PrototypeC.i ZmqSendFunc(socket.i, buf.p-Ascii, leng.i, flags.i)
-PrototypeC.i ZmqSendConstFunc(socket.i, buf.p-Ascii, leng.i, flags.i)
-PrototypeC.i ZmqSendBufferFunc(socket.i, *buf, leng.i, flags.i)
-PrototypeC.i ZmqSendConstBufferFunc(socket.i, *buf, leng.i, flags.i)
-PrototypeC.i ZmqConnectFunc(socket.i, addr.p-Ascii)
-PrototypeC.i ZmqDisConnectFunc(socket.i, addr.p-Ascii)
-PrototypeC.i ZmqSetsockoptFunc(socket.i, option.i, optval.p-Ascii, optvallen.i)
-PrototypeC.i ZmqSetsockoptPtrFunc(socket.i, option.i, *optval, optvallen.i)
-PrototypeC.i ZmqGetsockoptFunc(socket.i, option.i, *optval, *optvallen)
-PrototypeC.i ZmqCloseFunc(socket.i)
 
 ; Zmq Function Declare
 
@@ -31,14 +14,9 @@ PrototypeC.i ZmqCloseFunc(socket.i)
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqSocket(dllInstance.i, s.i, type.i)
   Protected.i lResult
-  Protected.ZmqSocketFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_socket")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(s, type)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\Socket
+    lResult = ZmqApiCache::Table\Socket(s, type)
   EndIf
     
   ProcedureReturn lResult
@@ -54,14 +32,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqSocketMonitor(dllInstance.i, socket.i, addr.s, events.i)
   Protected.i lResult
-  Protected.ZmqSocketMonitorFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_socket_monitor")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(socket, addr, events)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\SocketMonitor
+    lResult = ZmqApiCache::Table\SocketMonitor(socket, addr, events)
   EndIf
   
   ProcedureReturn lResult
@@ -76,14 +49,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqBind(dllInstance.i, socket.i, addr.s)
   Protected.i lResult
-  Protected.ZmqBindFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_bind")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(socket, addr)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\Bind
+    lResult = ZmqApiCache::Table\Bind(socket, addr)
   EndIf
   
   ProcedureReturn lResult
@@ -98,14 +66,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqUnBind(dllInstance.i, socket.i, addr.s)
   Protected.i lResult
-  Protected.ZmqBindFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_unbind")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(socket, addr)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\UnBind
+    lResult = ZmqApiCache::Table\UnBind(socket, addr)
   EndIf
   
   ProcedureReturn lResult
@@ -122,14 +85,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqRecv(dllInstance.i, socket.i, *buf, len.i, flags.i)
   Protected.i lResult
-  Protected.ZmqRecvFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_recv")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(socket, *buf, len, flags)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\Recv
+    lResult = ZmqApiCache::Table\Recv(socket, *buf, len, flags)
   EndIf
   
   ProcedureReturn lResult
@@ -146,14 +104,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqSend(dllInstance.i, socket.i, buf.s, len.i, flags.i)
   Protected.i lResult
-  Protected.ZmqSendFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_send")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(socket, buf, len, flags)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\Send
+    lResult = ZmqApiCache::Table\Send(socket, buf, len, flags)
   EndIf
   
   ProcedureReturn lResult
@@ -170,14 +123,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqSendConst(dllInstance.i, socket.i, buf.s, len.i, flags.i)
   Protected.i lResult
-  Protected.ZmqSendConstFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_send_const")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(socket, buf, len, flags)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\SendConst
+    lResult = ZmqApiCache::Table\SendConst(socket, buf, len, flags)
   EndIf
   
   ProcedureReturn lResult
@@ -194,14 +142,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqSendBuffer(dllInstance.i, socket.i, *buf, len.i, flags.i)
   Protected.i lResult
-  Protected.ZmqSendBufferFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_send")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(socket, *buf, len, flags)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\SendBuffer
+    lResult = ZmqApiCache::Table\SendBuffer(socket, *buf, len, flags)
   EndIf
   
   ProcedureReturn lResult
@@ -218,14 +161,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqSendConstBuffer(dllInstance.i, socket.i, *buf, len.i, flags.i)
   Protected.i lResult
-  Protected.ZmqSendConstBufferFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_send_const")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(socket, *buf, len, flags)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\SendConstBuffer
+    lResult = ZmqApiCache::Table\SendConstBuffer(socket, *buf, len, flags)
   EndIf
   
   ProcedureReturn lResult
@@ -240,14 +178,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqConnect(dllInstance.i, socket.i, addr.s)
   Protected.i lResult
-  Protected.ZmqConnectFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_connect")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(socket, addr)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\Connect
+    lResult = ZmqApiCache::Table\Connect(socket, addr)
   EndIf
   
   ProcedureReturn lResult
@@ -262,14 +195,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqDisConnect(dllInstance.i, socket.i, addr.s)
   Protected.i lResult
-  Protected.ZmqDisConnectFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_disconnect")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(socket, addr)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\DisConnect
+    lResult = ZmqApiCache::Table\DisConnect(socket, addr)
   EndIf
   
   ProcedureReturn lResult
@@ -286,14 +214,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqSetsockopt(dllInstance.i, socket.i, option.i, optval.s, optvallen.i)
   Protected.i lResult
-  Protected.ZmqSetsockoptFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_setsockopt")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(socket, option, optval, optvallen)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\Setsockopt
+    lResult = ZmqApiCache::Table\Setsockopt(socket, option, optval, optvallen)
   EndIf  
   
   ProcedureReturn lResult
@@ -310,14 +233,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqSetsockoptPtr(dllInstance.i, socket.i, option.i, *optval, optvallen.i)
   Protected.i lResult
-  Protected.ZmqSetsockoptPtrFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_setsockopt")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(socket, option, *optval, optvallen)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\SetsockoptPtr
+    lResult = ZmqApiCache::Table\SetsockoptPtr(socket, option, *optval, optvallen)
   EndIf
   
   ProcedureReturn lResult
@@ -348,14 +266,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqGetsockopt(dllInstance.i, socket.i, option.i, *optval, *optvallen)
   Protected.i lResult
-  Protected.ZmqGetsockoptFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_getsockopt")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(socket, option, *optval, *optvallen)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\Getsockopt
+    lResult = ZmqApiCache::Table\Getsockopt(socket, option, *optval, *optvallen)
   EndIf
   
   ProcedureReturn lResult
@@ -391,14 +304,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqClose(dllInstance.i, socket.i)
   Protected.i lResult
-  Protected.ZmqCloseFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_close")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(socket)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\Close
+    lResult = ZmqApiCache::Table\Close(socket)
   EndIf
   
   ProcedureReturn lResult

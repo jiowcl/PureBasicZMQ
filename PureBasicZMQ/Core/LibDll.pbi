@@ -13,7 +13,15 @@ Declare.i ZmqDllClose(dllInstance.i)
 ; <param name="lpszDllPath">string</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqDllOpen(lpszDllPath.s)
-  ProcedureReturn OpenLibrary(#PB_Any, lpszDllPath)
+  Protected.i dllInstance
+  
+  dllInstance = OpenLibrary(#PB_Any, lpszDllPath)
+  
+  If IsLibrary(dllInstance)
+    ZmqApiCache::Resolve(dllInstance)
+  EndIf
+  
+  ProcedureReturn dllInstance
 EndProcedure
 
 ; <summary>
@@ -24,6 +32,10 @@ EndProcedure
 Procedure.i ZmqDllClose(dllInstance.i)
   If IsLibrary(dllInstance)
     CloseLibrary(dllInstance)
+  EndIf
+  
+  If dllInstance = ZmqApiCache::Dll Or ZmqApiCache::Dll = 0
+    ZmqApiCache::Clear()
   EndIf
   
   ProcedureReturn #True

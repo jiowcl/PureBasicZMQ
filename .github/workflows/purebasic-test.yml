@@ -46,13 +46,22 @@ jobs:
     - name: Execute Test / Compilation Project
       shell: powershell
       run: |
-        cd PureBasicZMQ/Example
-        
-        pbcompiler Zmq.pb /OUTPUT Zmq.exe /QUIET
-        
-        if (Test-Path "Zmq.exe") {
-            Write-Host "The Test Program Compiled Successfully!"
-        } else {
-            Write-Error "Compilation Failed; DllVersion.exe was not Generated."
+        Set-Location PureBasicZMQ/Example
+
+        $sources = @(
+          @{ Src = "Zmq.pb"; Out = "Zmq.exe" },
+          @{ Src = "Has.pb"; Out = "Has.exe" },
+          @{ Src = "Poll.pb"; Out = "Poll.exe" }
+        )
+
+        foreach ($item in $sources) {
+          Write-Host "Compiling $($item.Src)..."
+          pbcompiler $item.Src /OUTPUT $item.Out /QUIET
+
+          if (-not (Test-Path $item.Out)) {
+            Write-Error "Compilation Failed; $($item.Out) was not Generated."
             exit 1
+          }
+
+          Write-Host "Compiled $($item.Out) Successfully!"
         }

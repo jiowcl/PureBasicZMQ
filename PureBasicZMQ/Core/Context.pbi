@@ -1,14 +1,7 @@
-﻿;--------------------------------------------------------------------------------------------
+;--------------------------------------------------------------------------------------------
 ;  Copyright (c) Ji-Feng Tsai. All rights reserved.
 ;  Code released under the MIT license.
 ;--------------------------------------------------------------------------------------------
-
-; Prototype Function
-PrototypeC.i ZmqCtxNewFunc()
-PrototypeC.i ZmqCtxTermFunc(context.i)
-PrototypeC.i ZmqCtxShutdownFunc(context.i)
-PrototypeC.i ZmqCtxSetFunc(context.i, option.i, optval.i)
-PrototypeC.i ZmqCtxGetFunc(context.i, option.i)
 
 ; Zmq Function Declare
 
@@ -19,14 +12,9 @@ PrototypeC.i ZmqCtxGetFunc(context.i, option.i)
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqCtxNew(dllInstance.i)
   Protected.i lResult
-  Protected.ZmqCtxNewFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_ctx_new")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall()
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\CtxNew
+    lResult = ZmqApiCache::Table\CtxNew()
   EndIf
   
   ProcedureReturn lResult
@@ -36,18 +24,13 @@ EndProcedure
 ; ZmqCtxTerm
 ; </summary>
 ; <param name="dllInstance">integer</param>
-; <param name="context"></param>
+; <param name="context">integer</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqCtxTerm(dllInstance.i, context.i)
   Protected.i lResult
-  Protected.ZmqCtxTermFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_ctx_term")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(context)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\CtxTerm
+    lResult = ZmqApiCache::Table\CtxTerm(context)
   EndIf
   
   ProcedureReturn lResult
@@ -61,14 +44,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqCtxShutdown(dllInstance.i, context.i)
   Protected.i lResult
-  Protected.ZmqCtxShutdownFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_ctx_shutdown")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(context)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\CtxShutdown
+    lResult = ZmqApiCache::Table\CtxShutdown(context)
   EndIf
   
   ProcedureReturn lResult
@@ -84,14 +62,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqCtxSet(dllInstance.i, context.i, option.i, optval.i)
   Protected.i lResult
-  Protected.ZmqCtxSetFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_ctx_set")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(context, option, optval)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\CtxSet
+    lResult = ZmqApiCache::Table\CtxSet(context, option, optval)
   EndIf
   
   ProcedureReturn lResult
@@ -106,14 +79,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqCtxGet(dllInstance.i, context.i, option.i)
   Protected.i lResult
-  Protected.ZmqCtxGetFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_ctx_get")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(context, option)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\CtxGet
+    lResult = ZmqApiCache::Table\CtxGet(context, option)
   EndIf
   
   ProcedureReturn lResult

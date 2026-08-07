@@ -3,9 +3,6 @@
 ;  Code released under the MIT license.
 ;--------------------------------------------------------------------------------------------
 
-; Prototype Function
-PrototypeC.i ZmqPollFunc(*items.ZmqPollItemT, nitems.i, timeout.l)
-
 ; Zmq Function Declare
 
 ; <summary>
@@ -18,14 +15,9 @@ PrototypeC.i ZmqPollFunc(*items.ZmqPollItemT, nitems.i, timeout.l)
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqPoll(dllInstance.i, *items.ZmqPollItemT, nitems.i, timeout.l)
   Protected.i lResult
-  Protected.ZmqPollFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_poll")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(*items, nitems, timeout)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\Poll
+    lResult = ZmqApiCache::Table\Poll(*items, nitems, timeout)
   EndIf
   
   ProcedureReturn lResult

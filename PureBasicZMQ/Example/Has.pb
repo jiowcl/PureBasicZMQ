@@ -43,11 +43,19 @@ If hLibrary
   Define SocketType.l = 0
   
   ZmqSetsockoptInt(hLibrary, Socket, #ZMQ_LINGER, 0)
-  ZmqGetsockoptInt(hLibrary, Socket, #ZMQ_TYPE, @SocketType)
   
-  PrintN("Socket Type: " + Str(SocketType))
+  Define Rc.i = ZmqGetsockoptInt(hLibrary, Socket, #ZMQ_TYPE, @SocketType)
   
-  ZmqClose(hLibrary, Socket)
+  If Rc <> 0
+    PrintN("Getsockopt failed: " + ZmqStrerror(hLibrary, ZmqErrno(hLibrary)))
+  Else
+    PrintN("Socket Type: " + Str(SocketType))
+  EndIf
+  
+  If ZmqClose(hLibrary, Socket) <> 0
+    PrintN("Close failed: " + ZmqStrerror(hLibrary, ZmqErrno(hLibrary)))
+  EndIf
+  
   ZmqCtxShutdown(hLibrary, Context)
   
   Input()

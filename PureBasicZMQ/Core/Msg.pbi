@@ -1,23 +1,7 @@
-﻿;--------------------------------------------------------------------------------------------
+;--------------------------------------------------------------------------------------------
 ;  Copyright (c) Ji-Feng Tsai. All rights reserved.
 ;  Code released under the MIT license.
 ;--------------------------------------------------------------------------------------------
-
-; Prototype Function
-PrototypeC.i ZmqMsgInitFunc(*msg.ZmqMsgT)
-PrototypeC.i ZmqMsgInitSizeFunc(*msg.ZmqMsgT, size.i)
-PrototypeC.i ZmqMsgInitDataFunc(*msg.ZmqMsgT, vData.i, size.i, *ffn.ZmqFreeFnProc, hint.i)
-PrototypeC.i ZmqMsgSendFunc(*msg.ZmqMsgT, socket.i, flags.i)
-PrototypeC.i ZmqMsgRecvFunc(*msg.ZmqMsgT, socket.i, flags.i)
-PrototypeC.i ZmqMsgCloseFunc(*msg.ZmqMsgT)
-PrototypeC.i ZmqMsgMoveFunc(*destmsg.ZmqMsgT, *srcmsg.ZmqMsgT)
-PrototypeC.i ZmqMsgCopyFunc(*destmsg.ZmqMsgT, *srcmsg.ZmqMsgT)
-PrototypeC.i ZmqMsgDataFunc(*msg.ZmqMsgT)
-PrototypeC.i ZmqMsgSizeFunc(*msg.ZmqMsgT)
-PrototypeC.i ZmqMsgMoreFunc(*msg.ZmqMsgT)
-PrototypeC.i ZmqMsgGetFunc(*msg.ZmqMsgT, property.i)
-PrototypeC.i ZmqMsgSetFunc(*msg.ZmqMsgT, property.i, optval.i)
-PrototypeC.i ZmqMsgGetsFunc(*msg.ZmqMsgT, property.p-Ascii)
 
 ; Zmq Function Declare
 
@@ -25,18 +9,13 @@ PrototypeC.i ZmqMsgGetsFunc(*msg.ZmqMsgT, property.p-Ascii)
 ; ZmqMsgInit
 ; </summary>
 ; <param name="dllInstance">integer</param>
-; <param name="*msg"></param>
+; <param name="*msg">struct</param>
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgInit(dllInstance.i, *msg.ZmqMsgT)
   Protected.i lResult
-  Protected.ZmqMsgInitFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_msg_init")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(*msg)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\MsgInit
+    lResult = ZmqApiCache::Table\MsgInit(*msg)
   EndIf
   
   ProcedureReturn lResult
@@ -51,14 +30,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgInitSize(dllInstance.i, *msg.ZmqMsgT, size.i)
   Protected.i lResult
-  Protected.ZmqMsgInitSizeFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_msg_init_size")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(*msg, size)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\MsgInitSize
+    lResult = ZmqApiCache::Table\MsgInitSize(*msg, size)
   EndIf
   
   ProcedureReturn lResult
@@ -76,14 +50,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgInitData(dllInstance.i, *msg.ZmqMsgT, vdata.i, size.i, *ffn.ZmqFreeFnProc, hint.i)
   Protected.i lResult
-  Protected.ZmqMsgInitDataFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_msg_init_data")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(*msg, vdata, size, *ffn, hint)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\MsgInitData
+    lResult = ZmqApiCache::Table\MsgInitData(*msg, vdata, size, *ffn, hint)
   EndIf
   
   ProcedureReturn lResult
@@ -99,14 +68,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgSend(dllInstance.i, *msg.ZmqMsgT, socket.i, flags.i)
   Protected.i lResult
-  Protected.ZmqMsgSendFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_msg_send")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(*msg.ZmqMsgT, socket, flags)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\MsgSend
+    lResult = ZmqApiCache::Table\MsgSend(*msg, socket, flags)
   EndIf
   
   ProcedureReturn lResult
@@ -122,14 +86,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgRecv(dllInstance.i, *msg.ZmqMsgT, socket.i, flags.i)
   Protected.i lResult
-  Protected.ZmqMsgRecvFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_msg_recv")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(*msg.ZmqMsgT, socket, flags)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\MsgRecv
+    lResult = ZmqApiCache::Table\MsgRecv(*msg, socket, flags)
   EndIf
   
   ProcedureReturn lResult
@@ -143,14 +102,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgClose(dllInstance.i, *msg.ZmqMsgT)
   Protected.i lResult
-  Protected.ZmqMsgCloseFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_msg_close")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(*msg.ZmqMsgT)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\MsgClose
+    lResult = ZmqApiCache::Table\MsgClose(*msg)
   EndIf
   
   ProcedureReturn lResult
@@ -165,14 +119,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgMove(dllInstance.i, *destmsg.ZmqMsgT, *srcmsg.ZmqMsgT)
   Protected.i lResult
-  Protected.ZmqMsgMoveFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_msg_move")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(*destmsg, *srcmsg)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\MsgMove
+    lResult = ZmqApiCache::Table\MsgMove(*destmsg, *srcmsg)
   EndIf
   
   ProcedureReturn lResult
@@ -187,14 +136,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgCopy(dllInstance.i, *destmsg.ZmqMsgT, *srcmsg.ZmqMsgT)
   Protected.i lResult
-  Protected.ZmqMsgCopyFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_msg_copy")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(*destmsg, *srcmsg)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\MsgCopy
+    lResult = ZmqApiCache::Table\MsgCopy(*destmsg, *srcmsg)
   EndIf
   
   ProcedureReturn lResult
@@ -208,14 +152,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgData(dllInstance.i, *msg.ZmqMsgT)
   Protected.i lResult
-  Protected.ZmqMsgDataFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_msg_data")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(*msg)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\MsgData
+    lResult = ZmqApiCache::Table\MsgData(*msg)
   EndIf
   
   ProcedureReturn lResult
@@ -229,14 +168,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgSize(dllInstance.i, *msg.ZmqMsgT)
   Protected.i lResult
-  Protected.ZmqMsgSizeFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_msg_size")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(*msg)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\MsgSize
+    lResult = ZmqApiCache::Table\MsgSize(*msg)
   EndIf
   
   ProcedureReturn lResult
@@ -250,14 +184,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgMore(dllInstance.i, *msg.ZmqMsgT)
   Protected.i lResult
-  Protected.ZmqMsgMoreFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_msg_more")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(*msg)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\MsgMore
+    lResult = ZmqApiCache::Table\MsgMore(*msg)
   EndIf
   
   ProcedureReturn lResult
@@ -272,14 +201,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgGet(dllInstance.i, *msg.ZmqMsgT, property.i)
   Protected.i lResult
-  Protected.ZmqMsgGetFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_msg_get")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(*msg, property)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\MsgGet
+    lResult = ZmqApiCache::Table\MsgGet(*msg, property)
   EndIf
   
   ProcedureReturn lResult
@@ -295,14 +219,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqMsgSet(dllInstance.i, *msg.ZmqMsgT, property.i, optval.i)
   Protected.i lResult
-  Protected.ZmqMsgSetFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_msg_set")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(*msg, property, optval)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\MsgSet
+    lResult = ZmqApiCache::Table\MsgSet(*msg, property, optval)
   EndIf
   
   ProcedureReturn lResult
@@ -318,18 +237,13 @@ EndProcedure
 Procedure.s ZmqMsgGets(dllInstance.i, *msg.ZmqMsgT, property.s)
   Protected.s lResult
   Protected.i lResultAddress
-  Protected.ZmqMsgGetsFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_msg_gets")
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\MsgGets
+    lResultAddress = ZmqApiCache::Table\MsgGets(*msg, property)
     
-    If pFuncCall > 0
-      lResultAddress = pFuncCall(*msg, property)
-      
-      If lResultAddress > 0
-        lResult = PeekS(lResultAddress, -1, #PB_UTF8)
-      EndIf  
-    EndIf  
+    If lResultAddress > 0
+      lResult = PeekS(lResultAddress, -1, #PB_UTF8)
+    EndIf
   EndIf
   
   ProcedureReturn lResult

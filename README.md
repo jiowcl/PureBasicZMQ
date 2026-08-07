@@ -9,12 +9,34 @@ ZMQ Wrapper for PureBasic Programming Language.
 
 - Windows 10 above (recommend)  
 - PureBasic 6.0 above (recommend)  
-- [ZeroMQ](https://github.com/zeromq)  
+- [ZeroMQ](https://github.com/zeromq) (libzmq **4.3.6** API constants; runtime version comes from your DLL)
 
 ## How to Build  
 
 Building requires PureBasic Compiler and test under Windows 11.  
 Module features require PureBasic 5.20 and above.
+
+Place `libzmq.dll` under `PureBasicZMQ/Library/x64` or `PureBasicZMQ/Library/x86` (examples resolve the path from the processor).
+
+## Return Values and Errors  
+
+libzmq conventions apply:
+
+- Most calls return `0` on success and `-1` on failure (for example `Bind`, `Connect`, `Setsockopt`, `Close`).
+- `Send` / `Recv` return the number of bytes on success, or `-1` on failure.
+- `Socket` / `CtxNew` return a non-zero handle on success, or `0`/`null` on failure.
+- After a failed call, use `ZmqErrno()` / `ZmqRuntime::Errno()` and `ZmqStrerror()` / `ZmqRuntime::Strerror()` for the reason.
+- Do not treat every `0` as failure: `0` is success for many APIs.
+
+Example:
+
+```purebasic
+Define Rc.i = ZmqSocket::Bind(Socket, lpszServerAddr)
+
+If Rc <> 0
+  PrintN("Bind failed: " + ZmqRuntime::Strerror(ZmqRuntime::Errno()))
+EndIf
+```
 
 ## Example  
 
@@ -37,6 +59,10 @@ If DllOpen(lpszLibZmqDll)
   Define Context.i = ZmqContext::New()
   Define Socket.i = ZmqSocket::Socket(Context, #ZMQ_PUB)
   Define Rc.i = ZmqSocket::Bind(Socket, lpszServerAddr)
+  
+  If Rc <> 0
+    PrintN("Bind failed: " + ZmqRuntime::Strerror(ZmqRuntime::Errno()))
+  EndIf
   
   PrintN("Bind an IP address: " + lpszServerAddr)
   
@@ -91,6 +117,10 @@ If DllOpen(lpszLibZmqDll)
   Define Socket.i = ZmqSocket::Socket(Context, #ZMQ_SUB)
   Define Rc.i = ZmqSocket::Connect(Socket, lpszServerAddr)
   
+  If Rc <> 0
+    PrintN("Connect failed: " + ZmqRuntime::Strerror(ZmqRuntime::Errno()))
+  EndIf
+  
   Define lpszSubscribe.s = "quotes"
   
   ZmqSocket::Setsockopt(Socket, #ZMQ_SUBSCRIBE, lpszSubscribe, Len(lpszSubscribe))
@@ -133,6 +163,6 @@ Code released under the MIT license.
 
 If this application help you reduce time to coding, you can give me a cup of coffee :)
 
-[![paypal](https://www.paypalobjects.com/en_US/TW/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=3RNMD6Q3B495N&source=url)
+[![paypal](https://img.shields.io/badge/paypal-donate-blue.svg)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=3RNMD6Q3B495N&source=url)
 
 [Paypal Me](https://paypal.me/jiowcl?locale.x=zh_TW)

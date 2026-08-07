@@ -3,8 +3,9 @@
 ;  Code released under the MIT license.
 ;--------------------------------------------------------------------------------------------
 
-XIncludeFile "LibDll.pbi"
 XIncludeFile "Enums.pbi"
+XIncludeFile "ApiCache.pbi"
+XIncludeFile "LibDll.pbi"
 XIncludeFile "Runtime.pbi"
 XIncludeFile "Context.pbi"
 XIncludeFile "Socket.pbi"

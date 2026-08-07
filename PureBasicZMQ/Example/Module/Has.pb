@@ -44,11 +44,19 @@ If DllOpen(lpszLibZmqDll)
   Define SocketType.l = 0
   
   ZmqSocket::SetsockoptInt(Socket, #ZMQ_LINGER, 0)
-  ZmqSocket::GetsockoptInt(Socket, #ZMQ_TYPE, @SocketType)
   
-  PrintN("Socket Type: " + Str(SocketType))
+  Define Rc.i = ZmqSocket::GetsockoptInt(Socket, #ZMQ_TYPE, @SocketType)
   
-  ZmqSocket::Close(Socket)
+  If Rc <> 0
+    PrintN("Getsockopt failed: " + ZmqRuntime::Strerror(ZmqRuntime::Errno()))
+  Else
+    PrintN("Socket Type: " + Str(SocketType))
+  EndIf
+  
+  If ZmqSocket::Close(Socket) <> 0
+    PrintN("Close failed: " + ZmqRuntime::Strerror(ZmqRuntime::Errno()))
+  EndIf
+  
   ZmqContext::Shutdown(Context)
   
   Input()

@@ -7,6 +7,8 @@ CompilerIf #PB_Compiler_Version < 520
   CompilerWarning "PureBasic 5.2.0 Version Required."
 CompilerEndIf
 
+XIncludeFile "ApiCache.pbi"
+
 ; Declare Module ZeroMQWrapper
 DeclareModule ZeroMQWrapper
   Global dllInstance.i
@@ -134,7 +136,6 @@ Module ZeroMQWrapper
   ; <summary>
   ; DllClose
   ; </summary>
-  ; <param name="dllInstance">integer</param>
   ; <returns>Returns integer.</returns>
   Procedure.i DllClose()
     ProcedureReturn ZmqDllClose(dllInstance)

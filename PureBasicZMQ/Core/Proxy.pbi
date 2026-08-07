@@ -3,10 +3,6 @@
 ;  Code released under the MIT license.
 ;--------------------------------------------------------------------------------------------
 
-; Prototype Function
-PrototypeC.i ZmqProxyFunc(frontend.i, backend.i, capture.i)
-PrototypeC.i ZmqProxySteerableFunc(frontend.i, backend.i, capture.i, control.i)
-
 ; Zmq Function Declare
 
 ; <summary>
@@ -19,14 +15,9 @@ PrototypeC.i ZmqProxySteerableFunc(frontend.i, backend.i, capture.i, control.i)
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqProxy(dllInstance.i, frontend.i, backend.i, capture.i)
   Protected.i lResult
-  Protected.ZmqProxyFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_proxy")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(frontend, backend, capture)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\Proxy
+    lResult = ZmqApiCache::Table\Proxy(frontend, backend, capture)
   EndIf
   
   ProcedureReturn lResult
@@ -43,14 +34,9 @@ EndProcedure
 ; <returns>Returns integer.</returns>
 Procedure.i ZmqProxySteerable(dllInstance.i, frontend.i, backend.i, capture.i, control.i)
   Protected.i lResult
-  Protected.ZmqProxySteerableFunc pFuncCall
   
-  If IsLibrary(dllInstance)
-    pFuncCall = GetFunction(dllInstance, "zmq_proxy_steerable")
-    
-    If pFuncCall > 0
-      lResult = pFuncCall(frontend, backend, capture, control)
-    EndIf
+  If IsLibrary(dllInstance) And ZmqApiCache::Table\ProxySteerable
+    lResult = ZmqApiCache::Table\ProxySteerable(frontend, backend, capture, control)
   EndIf
   
   ProcedureReturn lResult
