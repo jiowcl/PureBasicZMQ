@@ -38,41 +38,44 @@ If DllOpen(lpszLibZmqDll)
   Define HttpRequest = HTTPRequest(#PB_HTTP_Get, "https://api.openweathermap.org/data/2.5/weather?q=Taiwan&appid=" + WeatherApiKey)
   
   If HttpRequest
-    lpszJsonWeather = HTTPInfo(HTTPRequest, #PB_HTTP_Response)
+    lpszJsonWeather = HTTPInfo(HttpRequest, #PB_HTTP_Response)
     
-    FinishHTTP(HTTPRequest)
+    FinishHTTP(HttpRequest)
   EndIf
   
-  Define Context.i = ZmqContext::New()
-  Define Socket.i = ZmqSocket::Socket(Context, #ZMQ_PUB)
-  Define Rc.i = ZmqSocket::Bind(Socket, lpszServerAddr)
-  
-  PrintN("Bind an IP address: " + lpszServerAddr)
-  
-  While 1
-    Define *lpszBuffer = AllocateMemory(32)
-    Define lpszTopic.s = "weather"
-    Define lpszMessage.s = lpszJsonWeather
+  If lpszJsonWeather = ""
+    PrintN("Weather fetch failed or empty response.")
+  Else
+    Define Context.i = ZmqContext::New()
+    Define Socket.i = ZmqSocket::Socket(Context, #ZMQ_PUB)
+    Define Rc.i = ZmqSocket::Bind(Socket, lpszServerAddr)
     
-    ZmqSocket::Recv(Socket, *lpszBuffer, MemorySize(*lpszBuffer), 0)
-    
-    Delay(10)
-    
-    Define lpszReturnMessage.s = PeekS(*lpszBuffer, -1, #PB_UTF8)
-    
-    If lpszReturnMessage <> ""
-      PrintN("Received: ")
-      PrintN(lpszReturnMessage)
+    If Rc <> 0
+      PrintN("Bind failed: " + ZmqRuntime::Strerror(ZmqRuntime::Errno()))
+    Else
+      PrintN("Bind an IP address: " + lpszServerAddr)
+      
+      ; Allow subscribers time to connect (slow joiner).
+      Delay(200)
+      
+      While 1
+        Define lpszTopic.s = "weather"
+        
+        If ZmqSocket::Send(Socket, lpszTopic, Len(lpszTopic), #ZMQ_SNDMORE) = -1
+          PrintN("Send topic failed: " + ZmqRuntime::Strerror(ZmqRuntime::Errno()))
+        ElseIf ZmqSocket::Send(Socket, lpszJsonWeather, Len(lpszJsonWeather), 0) = -1
+          PrintN("Send message failed: " + ZmqRuntime::Strerror(ZmqRuntime::Errno()))
+        Else
+          PrintN("Published weather JSON (" + Str(Len(lpszJsonWeather)) + " chars)")
+        EndIf
+        
+        Delay(1000)
+      Wend
     EndIf
     
-    ZmqSocket::Send(Socket, lpszTopic, Len(lpszTopic), #ZMQ_SNDMORE)
-    ZmqSocket::Send(Socket, lpszMessage, Len(lpszMessage), 0)
-    
-    FreeMemory(*lpszBuffer)
-  Wend
-  
-  ZmqSocket::Close(Socket)
-  ZmqContext::Shutdown(Context)
+    ZmqSocket::Close(Socket)
+    ZmqContext::Shutdown(Context)
+  EndIf
   
   CloseConsole()
   

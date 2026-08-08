@@ -33,29 +33,29 @@ If hLibrary
   Define Socket.i = ZmqSocket(hLibrary, Context, #ZMQ_PUB)
   Define Rc.i = ZmqBind(hLibrary, Socket, lpszServerAddr)
   
-  PrintN("Bind an IP address: " + lpszServerAddr)
-  
-  While 1
-    Define *lpszBuffer = AllocateMemory(32)
-    Define lpszTopic.s = "quotes"
-    Define lpszMessage.s = "Bid:" + Random(9000, 1000) + ",Ask:" + Random(9000, 1000)
+  If Rc <> 0
+    PrintN("Bind failed: " + ZmqStrerror(hLibrary, ZmqErrno(hLibrary)))
+  Else
+    PrintN("Bind an IP address: " + lpszServerAddr)
     
-    ZmqRecv(hLibrary, Socket, *lpszBuffer, MemorySize(*lpszBuffer), 0)
+    ; Allow subscribers time to connect (slow joiner).
+    Delay(200)
     
-    Delay(10)
-    
-    Define lpszReturnMessage.s = PeekS(*lpszBuffer, -1, #PB_UTF8)
-    
-    If lpszReturnMessage <> ""
-      PrintN("Received: ")
-      PrintN(lpszReturnMessage)
-    EndIf
-    
-    ZmqSend(hLibrary, Socket, lpszTopic, Len(lpszTopic), #ZMQ_SNDMORE)
-    ZmqSend(hLibrary, Socket, lpszMessage, Len(lpszMessage), 0)
-    
-    FreeMemory(*lpszBuffer)
-  Wend
+    While 1
+      Define lpszTopic.s = "quotes"
+      Define lpszMessage.s = "Bid:" + Random(9000, 1000) + ",Ask:" + Random(9000, 1000)
+      
+      If ZmqSend(hLibrary, Socket, lpszTopic, Len(lpszTopic), #ZMQ_SNDMORE) = -1
+        PrintN("Send topic failed: " + ZmqStrerror(hLibrary, ZmqErrno(hLibrary)))
+      ElseIf ZmqSend(hLibrary, Socket, lpszMessage, Len(lpszMessage), 0) = -1
+        PrintN("Send message failed: " + ZmqStrerror(hLibrary, ZmqErrno(hLibrary)))
+      Else
+        PrintN("Published: " + lpszMessage)
+      EndIf
+      
+      Delay(100)
+    Wend
+  EndIf
   
   ZmqClose(hLibrary, Socket)
   ZmqCtxShutdown(hLibrary, Context)

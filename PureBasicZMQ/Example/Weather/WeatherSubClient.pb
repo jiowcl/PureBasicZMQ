@@ -32,31 +32,46 @@ If DllOpen(lpszLibZmqDll)
   
   Define Context.i = ZmqContext::New()
   Define Socket.i = ZmqSocket::Socket(Context, #ZMQ_SUB)
-  Define Rc.i = ZmqSocket::Connect(Socket, lpszServerAddr)
-  
   Define lpszSubscribe.s = "weather"
   
+  ; Subscribe before connect to reduce missed early messages.
   ZmqSocket::Setsockopt(Socket, #ZMQ_SUBSCRIBE, lpszSubscribe, Len(lpszSubscribe))
   
-  While 1
-    Define *lpszTopicBuffer = AllocateMemory(1024)
-    Define *lpszBuffer = AllocateMemory(1024)
+  Define Rc.i = ZmqSocket::Connect(Socket, lpszServerAddr)
+  
+  If Rc <> 0
+    PrintN("Connect failed: " + ZmqRuntime::Strerror(ZmqRuntime::Errno()))
+  Else
+    PrintN("Connected: " + lpszServerAddr + " (subscribe=" + lpszSubscribe + ")")
     
-    ZmqSocket::Recv(Socket, *lpszTopicBuffer, MemorySize(*lpszTopicBuffer), 0)
-    ZmqSocket::Recv(Socket, *lpszBuffer, MemorySize(*lpszBuffer), 0)
-    
-    PrintN( PeekS(*lpszBuffer, -1, #PB_UTF8) )
-    
-    FreeMemory(*lpszTopicBuffer)
-    FreeMemory(*lpszBuffer)
-    
-    Delay(10)
-  Wend   
+    While 1
+      Define *lpszTopicBuffer = AllocateMemory(256)
+      Define *lpszBuffer = AllocateMemory(65536)
+      Define TopicBytes.i
+      Define MessageBytes.i
+      
+      TopicBytes = ZmqSocket::Recv(Socket, *lpszTopicBuffer, MemorySize(*lpszTopicBuffer), 0)
+      
+      If TopicBytes = -1
+        PrintN("Recv topic failed: " + ZmqRuntime::Strerror(ZmqRuntime::Errno()))
+      Else
+        MessageBytes = ZmqSocket::Recv(Socket, *lpszBuffer, MemorySize(*lpszBuffer), 0)
+        
+        If MessageBytes = -1
+          PrintN("Recv message failed: " + ZmqRuntime::Strerror(ZmqRuntime::Errno()))
+        Else
+          PrintN(PeekS(*lpszBuffer, MessageBytes, #PB_UTF8))
+        EndIf
+      EndIf
+      
+      FreeMemory(*lpszTopicBuffer)
+      FreeMemory(*lpszBuffer)
+    Wend
+  EndIf
   
   ZmqSocket::Close(Socket)
   ZmqContext::Shutdown(Context)
   
-  Input()
   CloseConsole()
   
   DllClose()

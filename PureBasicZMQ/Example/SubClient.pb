@@ -31,43 +31,46 @@ If hLibrary
   
   Define Context.i = ZmqCtxNew(hLibrary)
   Define Socket.i = ZmqSocket(hLibrary, Context, #ZMQ_SUB)
-  Define Rc.i = ZmqConnect(hLibrary, Socket, lpszServerAddr)
-  
   Define lpszSubscribe.s = "quotes"
   
+  ; Subscribe before connect to reduce missed early messages.
   ZmqSetsockopt(hLibrary, Socket, #ZMQ_SUBSCRIBE, lpszSubscribe, Len(lpszSubscribe))
   
-;   Define i.i
-;
-;   For i = 0 To 10 
-;     Define *lpszBuffer = AllocateMemory(32)
-;     
-;     ZmqRecv(hLibrary, Socket, *lpszBuffer, MemorySize(*lpszBuffer), 0)
-;     
-;     PrintN( PeekS(*lpszBuffer, -1, #PB_UTF8) )
-;     
-;     FreeMemory(*lpszBuffer)
-;   Next
+  Define Rc.i = ZmqConnect(hLibrary, Socket, lpszServerAddr)
   
-  While 1
-    Define *lpszTopicBuffer = AllocateMemory(32)
-    Define *lpszBuffer = AllocateMemory(32)
+  If Rc <> 0
+    PrintN("Connect failed: " + ZmqStrerror(hLibrary, ZmqErrno(hLibrary)))
+  Else
+    PrintN("Connected: " + lpszServerAddr + " (subscribe=" + lpszSubscribe + ")")
     
-    ZmqRecv(hLibrary, Socket, *lpszTopicBuffer, MemorySize(*lpszTopicBuffer), 0)
-    ZmqRecv(hLibrary, Socket, *lpszBuffer, MemorySize(*lpszBuffer), 0)
-    
-    PrintN( PeekS(*lpszBuffer, -1, #PB_UTF8) )
-    
-    FreeMemory(*lpszTopicBuffer)
-    FreeMemory(*lpszBuffer)
-    
-    Delay(10)
-  Wend   
+    While 1
+      Define *lpszTopicBuffer = AllocateMemory(256)
+      Define *lpszBuffer = AllocateMemory(256)
+      Define TopicBytes.i
+      Define MessageBytes.i
+      
+      TopicBytes = ZmqRecv(hLibrary, Socket, *lpszTopicBuffer, MemorySize(*lpszTopicBuffer), 0)
+      
+      If TopicBytes = -1
+        PrintN("Recv topic failed: " + ZmqStrerror(hLibrary, ZmqErrno(hLibrary)))
+      Else
+        MessageBytes = ZmqRecv(hLibrary, Socket, *lpszBuffer, MemorySize(*lpszBuffer), 0)
+        
+        If MessageBytes = -1
+          PrintN("Recv message failed: " + ZmqStrerror(hLibrary, ZmqErrno(hLibrary)))
+        Else
+          PrintN(PeekS(*lpszBuffer, MessageBytes, #PB_UTF8))
+        EndIf
+      EndIf
+      
+      FreeMemory(*lpszTopicBuffer)
+      FreeMemory(*lpszBuffer)
+    Wend
+  EndIf
   
   ZmqClose(hLibrary, Socket)
   ZmqCtxShutdown(hLibrary, Context)
   
-  Input()
   CloseConsole()
   
   ZmqDllClose(hLibrary)
