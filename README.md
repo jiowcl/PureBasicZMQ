@@ -164,21 +164,20 @@ EndIf
 | PUSH / PULL | `PushServer.pb`, `PullClient.pb` | `Module/PushServer.pb`, `Module/PullClient.pb` | 1701 |
 | DEALER / ROUTER | `DealerClient.pb`, `RouterServer.pb` | `Module/DealerClient.pb`, `Module/RouterServer.pb` | 1702 |
 | PAIR | `PairClient.pb`, `PairServer.pb` | `Module/PairClient.pb`, `Module/PairServer.pb` | 1703 |
+| STREAM | `StreamClient.pb`, `StreamServer.pb` | `Module/StreamClient.pb`, `Module/StreamServer.pb` | 1704 |
+| Multipart helpers | `Frames.pb` | `Module/Frames.pb` | 1705 |
 | Monitor | `Monitor.pb` | `Module/Monitor.pb` | 1700 (+ inproc) |
 
 Also: `Has`, `Poll`, `Proxy`, `Z85`, `Curve*`, `Plain`, `Msg`, `Thread`, `Stopwatch`, `Weather`.
 
+Multipart API (`Core/Frames.pbi` / `ZmqFrames`): `SendFrames`, `SendStrings`, `RecvAllFrames`, `FramesFree`, `HasRcvMore`, `FrameToStr`.
 
 ## License  
 
 Copyright (c) 2017-2026 Ji-Feng Tsai.  
 Code released under the MIT license.  
 
-## TODO  
-
-- STREAM example (optional)  
-
-## Donation
+## Donation  
 
 If this application help you reduce time to coding, you can give me a cup of coffee :)
 

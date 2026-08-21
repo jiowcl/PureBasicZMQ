@@ -1,4 +1,4 @@
-﻿;--------------------------------------------------------------------------------------------
+;--------------------------------------------------------------------------------------------
 ;  Copyright (c) Ji-Feng Tsai. All rights reserved.
 ;  Code released under the MIT license.
 ;--------------------------------------------------------------------------------------------
@@ -99,6 +99,18 @@ DeclareModule ZmqSecurity
   Declare.i CurveKeypair(*z85Public, *z85Secret)
   Declare.i CurvePublic(*z85Public, z85Secret.s)
   Declare.s CurvePublicStr(z85Secret.s)
+EndDeclareModule
+
+; Declare Module ZmqFrames
+DeclareModule ZmqFrames
+  IncludeFile "Enums.pbi"
+  
+  Declare FramesFree(*frames.ZmqFrameT, frameCount.i)
+  Declare.i HasRcvMore(socket.i)
+  Declare.s FrameToStr(*frame.ZmqFrameT)
+  Declare.i SendFrames(socket.i, *frames.ZmqFrameT, frameCount.i)
+  Declare.i SendStrings(socket.i, Array texts.s(1), count.i)
+  Declare.i RecvAllFrames(socket.i, *pFrames, *frameCount.Integer, maxFrames.i = #ZMQ_FRAMES_MAX_DFLT)
 EndDeclareModule
 
 ; Declare Module ZmqHelper
@@ -705,6 +717,75 @@ Module ZmqSecurity
   ; <returns>Returns string.</returns>
   Procedure.s CurvePublicStr(z85Secret.s)
     ProcedureReturn ZmqCurvePublicStr(ZeroMQWrapper::dllInstance, z85Secret)
+  EndProcedure
+EndModule
+
+; Module ZmqFrames
+Module ZmqFrames
+  IncludeFile "Frames.pbi"
+  
+  UseModule ZeroMQWrapper
+  
+  ; <summary>
+  ; FramesFree
+  ; </summary>
+  ; <param name="*frames">pointer to ZmqFrameT array</param>
+  ; <param name="frameCount">integer</param>
+  ; <returns>Returns void.</returns>
+  Procedure FramesFree(*frames.ZmqFrameT, frameCount.i)
+    ZmqFramesFree(*frames, frameCount)
+  EndProcedure
+  
+  ; <summary>
+  ; HasRcvMore
+  ; </summary>
+  ; <param name="socket">integer</param>
+  ; <returns>Returns 1 if more frames follow, otherwise 0.</returns>
+  Procedure.i HasRcvMore(socket.i)
+    ProcedureReturn ZmqHasRcvMore(ZeroMQWrapper::dllInstance, socket)
+  EndProcedure
+  
+  ; <summary>
+  ; FrameToStr
+  ; </summary>
+  ; <param name="*frame">pointer</param>
+  ; <returns>Returns UTF-8 string for the frame bytes.</returns>
+  Procedure.s FrameToStr(*frame.ZmqFrameT)
+    ProcedureReturn ZmqFrameToStr(*frame)
+  EndProcedure
+  
+  ; <summary>
+  ; SendFrames
+  ; </summary>
+  ; <param name="socket">integer</param>
+  ; <param name="*frames">pointer to ZmqFrameT array</param>
+  ; <param name="frameCount">integer</param>
+  ; <returns>Returns 0 on success, -1 on failure.</returns>
+  Procedure.i SendFrames(socket.i, *frames.ZmqFrameT, frameCount.i)
+    ProcedureReturn ZmqSendFrames(ZeroMQWrapper::dllInstance, socket, *frames, frameCount)
+  EndProcedure
+  
+  ; <summary>
+  ; SendStrings
+  ; </summary>
+  ; <param name="socket">integer</param>
+  ; <param name="Array texts.s(1)">string array</param>
+  ; <param name="count">integer</param>
+  ; <returns>Returns 0 on success, -1 on failure.</returns>
+  Procedure.i SendStrings(socket.i, Array texts.s(1), count.i)
+    ProcedureReturn ZmqSendStrings(ZeroMQWrapper::dllInstance, socket, texts(), count)
+  EndProcedure
+  
+  ; <summary>
+  ; RecvAllFrames
+  ; </summary>
+  ; <param name="socket">integer</param>
+  ; <param name="*pFrames">address of pointer that receives ZmqFrameT array</param>
+  ; <param name="*frameCount">receives frame count</param>
+  ; <param name="maxFrames">integer</param>
+  ; <returns>Returns frame count on success, -1 on failure.</returns>
+  Procedure.i RecvAllFrames(socket.i, *pFrames, *frameCount.Integer, maxFrames.i = #ZMQ_FRAMES_MAX_DFLT)
+    ProcedureReturn ZmqRecvAllFrames(ZeroMQWrapper::dllInstance, socket, *pFrames, *frameCount, maxFrames)
   EndProcedure
 EndModule
 

@@ -253,6 +253,12 @@ Structure ZmqMsgT
   _.b[64]
 EndStructure
 
+; Multipart frame (heap buffer owned by caller / ZmqFramesFree)
+Structure ZmqFrameT
+  *Data
+  Size.i
+EndStructure
+
 ; Poll Item Structure (matches libzmq zmq_pollitem_t on Windows)
 Structure ZmqPollItemT
   *socket
@@ -263,6 +269,9 @@ Structure ZmqPollItemT
     _padding.b[4]
   CompilerEndIf
 EndStructure
+
+; Default multipart limits
+#ZMQ_FRAMES_MAX_DFLT = 64
 
 ; Callback Function
 PrototypeC ZmqThreadFnProc(vData.i)
