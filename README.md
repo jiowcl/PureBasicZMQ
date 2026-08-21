@@ -155,6 +155,20 @@ If DllOpen(lpszLibZmqDll)
 EndIf
 ```
 
+## Examples  
+
+| Pattern | Low-level | Module | Port |
+|---|---|---|---|
+| PUB / SUB | `PubServer.pb`, `SubClient.pb` | `Module/PubServer.pb`, `Module/SubClient.pb` | 1689 |
+| REQ / REP | `ReqClient.pb`, `RepServer.pb` | `Module/ReqClient.pb`, `Module/RepServer.pb` | 1700 |
+| PUSH / PULL | `PushServer.pb`, `PullClient.pb` | `Module/PushServer.pb`, `Module/PullClient.pb` | 1701 |
+| DEALER / ROUTER | `DealerClient.pb`, `RouterServer.pb` | `Module/DealerClient.pb`, `Module/RouterServer.pb` | 1702 |
+| PAIR | `PairClient.pb`, `PairServer.pb` | `Module/PairClient.pb`, `Module/PairServer.pb` | 1703 |
+| Monitor | `Monitor.pb` | `Module/Monitor.pb` | 1700 (+ inproc) |
+
+Also: `Has`, `Poll`, `Proxy`, `Z85`, `Curve*`, `Plain`, `Msg`, `Thread`, `Stopwatch`, `Weather`.
+
+
 ## License  
 
 Copyright (c) 2017-2026 Ji-Feng Tsai.  
@@ -162,7 +176,7 @@ Code released under the MIT license.
 
 ## TODO  
 
-- More examples  
+- STREAM example (optional)  
 
 ## Donation
 

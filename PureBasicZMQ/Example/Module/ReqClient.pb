@@ -20,7 +20,7 @@ CompilerIf #PB_Compiler_Processor = #PB_Processor_x64
   SetCurrentDirectory(lpszCurrentDir + lpszLibZmqDir)
 CompilerElse
   Global lpszLibZmqDir.s = "Library/x86"
-  Global lpszLibZmqDll.s = lpszCurrentDir + lpszLibZmqDir + "/libzmq.dll"  
+  Global lpszLibZmqDll.s = lpszCurrentDir + lpszLibZmqDir + "/libzmq.dll"
   
   SetCurrentDirectory(lpszCurrentDir + lpszLibZmqDir)
 CompilerEndIf
@@ -34,27 +34,37 @@ If DllOpen(lpszLibZmqDll)
   Define Socket.i = ZmqSocket::Socket(Context, #ZMQ_REQ)
   Define Rc.i = ZmqSocket::Connect(Socket, lpszServerAddr)
   
-  PrintN("Connect to Server: " + lpszServerAddr)
-  
-  Define i.i
-  
-  For i = 0 To 10 
-    Define *lpszBuffer = AllocateMemory(32)
-    Define lpszMessage.s = "From Client"
+  If Rc <> 0
+    PrintN("Connect failed: " + ZmqRuntime::Strerror(ZmqRuntime::Errno()))
+  Else
+    PrintN("Connect to Server: " + lpszServerAddr)
     
-    ZmqSocket::Send(Socket, lpszMessage, Len(lpszMessage), 0)
-    ZmqSocket::Recv(Socket, *lpszBuffer, MemorySize(*lpszBuffer), 0)
+    Define i.i
     
-    PrintN("Reply From Server: ")
-    PrintN( PeekS(*lpszBuffer, -1, #PB_UTF8) )
-    
-    FreeMemory(*lpszBuffer)
-  Next 
+    For i = 0 To 10
+      Define *lpszBuffer = AllocateMemory(256)
+      Define lpszMessage.s = "From Client"
+      Define MessageBytes.i
+      
+      If ZmqSocket::Send(Socket, lpszMessage, Len(lpszMessage), 0) = -1
+        PrintN("Send failed: " + ZmqRuntime::Strerror(ZmqRuntime::Errno()))
+      Else
+        MessageBytes = ZmqSocket::Recv(Socket, *lpszBuffer, MemorySize(*lpszBuffer), 0)
+        
+        If MessageBytes = -1
+          PrintN("Recv failed: " + ZmqRuntime::Strerror(ZmqRuntime::Errno()))
+        Else
+          PrintN("Reply From Server: " + PeekS(*lpszBuffer, MessageBytes, #PB_UTF8))
+        EndIf
+      EndIf
+      
+      FreeMemory(*lpszBuffer)
+    Next
+  EndIf
   
   ZmqSocket::Close(Socket)
   ZmqContext::Shutdown(Context)
   
-  Input()
   CloseConsole()
   
   DllClose()

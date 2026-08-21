@@ -20,7 +20,7 @@ CompilerIf #PB_Compiler_Processor = #PB_Processor_x64
   SetCurrentDirectory(lpszCurrentDir + lpszLibZmqDir)
 CompilerElse
   Global lpszLibZmqDir.s = "Library/x86"
-  Global lpszLibZmqDll.s = lpszCurrentDir + lpszLibZmqDir + "/libzmq.dll"  
+  Global lpszLibZmqDll.s = lpszCurrentDir + lpszLibZmqDir + "/libzmq.dll"
   
   SetCurrentDirectory(lpszCurrentDir + lpszLibZmqDir)
 CompilerEndIf
@@ -34,27 +34,33 @@ If DllOpen(lpszLibZmqDll)
   Define Socket.i = ZmqSocket::Socket(Context, #ZMQ_REP)
   Define Rc.i = ZmqSocket::Bind(Socket, lpszServerAddr)
   
-  PrintN("Bind an IP address: " + lpszServerAddr)
-  
-  Define lTotal.l = 0
-  
-  While 1
-    lTotal = lTotal + 1
-
-    Define *lpszBuffer = AllocateMemory(32)
-    Define lpszMessage.s = "Hi " + lTotal
+  If Rc <> 0
+    PrintN("Bind failed: " + ZmqRuntime::Strerror(ZmqRuntime::Errno()))
+  Else
+    PrintN("Bind an IP address: " + lpszServerAddr)
     
-    ZmqSocket::Recv(Socket, *lpszBuffer, MemorySize(*lpszBuffer), 0)
+    Define lTotal.l = 0
     
-    Delay(10)
-    
-    PrintN("Received: ")
-    PrintN( PeekS(*lpszBuffer, -1, #PB_UTF8) )
-    
-    ZmqSocket::Send(Socket, lpszMessage, Len(lpszMessage), 0)
-    
-    FreeMemory(*lpszBuffer)
-  Wend
+    While 1
+      lTotal = lTotal + 1
+      
+      Define *lpszBuffer = AllocateMemory(256)
+      Define lpszMessage.s = "Hi " + Str(lTotal)
+      Define MessageBytes.i = ZmqSocket::Recv(Socket, *lpszBuffer, MemorySize(*lpszBuffer), 0)
+      
+      If MessageBytes = -1
+        PrintN("Recv failed: " + ZmqRuntime::Strerror(ZmqRuntime::Errno()))
+      Else
+        PrintN("Received: " + PeekS(*lpszBuffer, MessageBytes, #PB_UTF8))
+        
+        If ZmqSocket::Send(Socket, lpszMessage, Len(lpszMessage), 0) = -1
+          PrintN("Send failed: " + ZmqRuntime::Strerror(ZmqRuntime::Errno()))
+        EndIf
+      EndIf
+      
+      FreeMemory(*lpszBuffer)
+    Wend
+  EndIf
   
   ZmqSocket::Close(Socket)
   ZmqContext::Shutdown(Context)

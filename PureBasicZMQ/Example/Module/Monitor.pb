@@ -2,6 +2,7 @@
 ;  Copyright (c) Ji-Feng Tsai. All rights reserved.
 ;  Code released under the MIT license.
 ;--------------------------------------------------------------------------------------------
+; Socket monitor demo: REP/REQ with inproc monitor events (ACCEPTED / CLOSED).
 
 EnableExplicit
 
@@ -20,7 +21,7 @@ CompilerIf #PB_Compiler_Processor = #PB_Processor_x64
   SetCurrentDirectory(lpszCurrentDir + lpszLibZmqDir)
 CompilerElse
   Global lpszLibZmqDir.s = "Library/x86"
-  Global lpszLibZmqDll.s = lpszCurrentDir + lpszLibZmqDir + "/libzmq.dll"  
+  Global lpszLibZmqDll.s = lpszCurrentDir + lpszLibZmqDir + "/libzmq.dll"
   
   SetCurrentDirectory(lpszCurrentDir + lpszLibZmqDir)
 CompilerEndIf
@@ -32,31 +33,37 @@ Global lpszServerClientAddr.s = "tcp://localhost:1700"
 ProcedureC TestZmqThreadRepProc(vData.i)
   Protected.i Socket = vData
   
-  PrintN("Bind an IP address: " + lpszServerAddr)
+  PrintN("REP thread ready: " + lpszServerAddr)
   
-  While 1    
-    Define *lpszBuffer = AllocateMemory(32)
-    Define lpszMessage.s = "Hi "
+  While 1
+    Define *lpszBuffer = AllocateMemory(256)
+    Define lpszMessage.s = "Hi"
+    Define MessageBytes.i = ZmqSocket::Recv(Socket, *lpszBuffer, MemorySize(*lpszBuffer), 0)
     
-    ZmqSocket::Recv(Socket, *lpszBuffer, MemorySize(*lpszBuffer), 0)
-    
-    Delay(10)
-    
-    PrintN("Received: ")
-    PrintN( PeekS(*lpszBuffer, -1, #PB_UTF8) )
-    
-    ZmqSocket::Send(Socket, lpszMessage, Len(lpszMessage), 0)
+    If MessageBytes = -1
+      If ZmqRuntime::Errno() = #ETERM
+        FreeMemory(*lpszBuffer)
+        Break
+      EndIf
+      
+      PrintN("REP recv failed: " + ZmqRuntime::Strerror(ZmqRuntime::Errno()))
+    Else
+      PrintN("Received: " + PeekS(*lpszBuffer, MessageBytes, #PB_UTF8))
+      
+      If ZmqSocket::Send(Socket, lpszMessage, Len(lpszMessage), 0) = -1
+        PrintN("REP send failed: " + ZmqRuntime::Strerror(ZmqRuntime::Errno()))
+      EndIf
+    EndIf
     
     FreeMemory(*lpszBuffer)
   Wend
-EndProcedure  
+EndProcedure
 
 ; Rep Server Monitor
 ProcedureC TestZmqThreadRepMonitorProc(vData.i)
   Protected.i Socket = vData
-  Protected.i i
   
-  PrintN("Connect to Monitor Server: " + lpszServerAddr)
+  PrintN("Monitor thread ready")
   
   While 1
     Define vMsgRecv1.ZmqMsgT
@@ -68,92 +75,127 @@ ProcedureC TestZmqThreadRepMonitorProc(vData.i)
     
     vRecv = ZmqMsg::Recv(vMsgRecv1, Socket, 0)
     
-    If vRecv = -1 Or ZmqRuntime::Errno() = #ETERM
+    If vRecv = -1
+      ZmqMsg::Close(vMsgRecv1)
+      ZmqMsg::Close(vMsgRecv2)
+      
+      If ZmqRuntime::Errno() = #ETERM
+        Break
+      EndIf
+      
       Continue
     EndIf
     
     vRecv = ZmqMsg::Recv(vMsgRecv2, Socket, 0)
     
-    If vRecv = -1 Or ZmqRuntime::Errno() = #ETERM
+    If vRecv = -1
+      ZmqMsg::Close(vMsgRecv1)
+      ZmqMsg::Close(vMsgRecv2)
+      
+      If ZmqRuntime::Errno() = #ETERM
+        Break
+      EndIf
+      
       Continue
     EndIf
     
-    Define recvData.c = PeekC(ZmqMsg::ZData(vMsgRecv1))
-    Define eventId.i = recvData
-    Define eventValue.i = PeekC(ZmqMsg::ZData(vMsgRecv1)+SizeOf(recvData))
-    Define address.s = PeekS(ZmqMsg::ZData(vMsgRecv2), -1, #PB_UTF8)
+    Define eventId.u = PeekU(ZmqMsg::ZData(vMsgRecv1))
+    Define eventValue.l = PeekL(ZmqMsg::ZData(vMsgRecv1) + 2)
+    Define address.s = PeekS(ZmqMsg::ZData(vMsgRecv2), ZmqMsg::Size(vMsgRecv2), #PB_UTF8)
     
     Select eventId
       Case #ZMQ_EVENT_ACCEPTED
-        PrintN("Event #ZMQ_EVENT_ACCEPTED")
-        PrintN("Event Value: " + eventValue)
-        PrintN("Address: " + address)
+        PrintN("Event #ZMQ_EVENT_ACCEPTED value=" + Str(eventValue) + " addr=" + address)
       Case #ZMQ_EVENT_CLOSED
-        PrintN("Event #ZMQ_EVENT_CLOSED")
-        PrintN("Event Value: " + eventValue)
-        PrintN("Address: " + address)
+        PrintN("Event #ZMQ_EVENT_CLOSED value=" + Str(eventValue) + " addr=" + address)
     EndSelect
-        
+    
     ZmqMsg::Close(vMsgRecv1)
     ZmqMsg::Close(vMsgRecv2)
   Wend
-EndProcedure  
+EndProcedure
 
 ; Req Client
 ProcedureC TestZmqThreadReqProc(vData.i)
   Protected.i Socket = vData
   Protected.i i
   
-  PrintN("Connect to Server: " + lpszServerAddr)
+  PrintN("REQ thread ready: " + lpszServerClientAddr)
+  Delay(200)
   
   For i = 0 To 20
-    Define *lpszBuffer = AllocateMemory(32)
+    Define *lpszBuffer = AllocateMemory(256)
     Define lpszMessage.s = "From Client"
+    Define MessageBytes.i
     
-    ZmqSocket::Send(Socket, lpszMessage, Len(lpszMessage), 0)
-    
-    Delay(100)
-    
-    ZmqSocket::Recv(Socket, *lpszBuffer, MemorySize(*lpszBuffer), 0)
-    
-    PrintN("Reply From Server: ")
-    PrintN( PeekS(*lpszBuffer, -1, #PB_UTF8) )
+    If ZmqSocket::Send(Socket, lpszMessage, Len(lpszMessage), 0) = -1
+      PrintN("REQ send failed: " + ZmqRuntime::Strerror(ZmqRuntime::Errno()))
+    Else
+      MessageBytes = ZmqSocket::Recv(Socket, *lpszBuffer, MemorySize(*lpszBuffer), 0)
+      
+      If MessageBytes = -1
+        PrintN("REQ recv failed: " + ZmqRuntime::Strerror(ZmqRuntime::Errno()))
+      Else
+        PrintN("Reply From Server: " + PeekS(*lpszBuffer, MessageBytes, #PB_UTF8))
+      EndIf
+    EndIf
     
     FreeMemory(*lpszBuffer)
+    Delay(100)
   Next
-EndProcedure  
+EndProcedure
 
 If DllOpen(lpszLibZmqDll)
   OpenConsole()
   
   Define ContextRep.i = ZmqContext::New()
   Define SocketRep.i = ZmqSocket::Socket(ContextRep, #ZMQ_REP)
-  Define SocketRepMonitor = ZmqSocket::SocketMonitor(SocketRep, "inproc://monitor.rep", #ZMQ_EVENT_ACCEPTED + #ZMQ_EVENT_CLOSED)
+  
+  If ZmqSocket::SocketMonitor(SocketRep, "inproc://monitor.rep", #ZMQ_EVENT_ACCEPTED + #ZMQ_EVENT_CLOSED) <> 0
+    PrintN("SocketMonitor failed: " + ZmqRuntime::Strerror(ZmqRuntime::Errno()))
+  EndIf
+  
   Define RcRep.i = ZmqSocket::Bind(SocketRep, lpszServerAddr)
   
-  Define SocketMonitor.i = ZmqSocket::Socket(ContextRep, #ZMQ_PAIR)
-  Define RcReqMonitor.i = ZmqSocket::Connect(SocketMonitor, "inproc://monitor.rep")
-  Define threadMonitor.i = ZmqHelper::Threadstart(@TestZmqThreadRepMonitorProc(), SocketMonitor)
-  
-  Define ContextReq.i = ZmqContext::New()
-  Define SocketReq.i = ZmqSocket::Socket(ContextReq, #ZMQ_REQ)
-  Define RcReq.i = ZmqSocket::Connect(SocketReq, lpszServerClientAddr)
-  
-  Define threadRep.i = ZmqHelper::Threadstart(@TestZmqThreadRepProc(), SocketRep)
-  Define threadReq.i = ZmqHelper::Threadstart(@TestZmqThreadReqProc(), SocketReq)
-  
-  Input()
-  CloseConsole()
-  
-  ZmqHelper::Threadclose(threadMonitor)
-  ZmqHelper::Threadclose(threadRep)
-  ZmqHelper::Threadclose(threadReq)
+  If RcRep <> 0
+    PrintN("REP bind failed: " + ZmqRuntime::Strerror(ZmqRuntime::Errno()))
+  Else
+    Define SocketMonitor.i = ZmqSocket::Socket(ContextRep, #ZMQ_PAIR)
+    Define RcMonitor.i = ZmqSocket::Connect(SocketMonitor, "inproc://monitor.rep")
+    
+    If RcMonitor <> 0
+      PrintN("Monitor connect failed: " + ZmqRuntime::Strerror(ZmqRuntime::Errno()))
+    Else
+      Define ContextReq.i = ZmqContext::New()
+      Define SocketReq.i = ZmqSocket::Socket(ContextReq, #ZMQ_REQ)
+      Define RcReq.i = ZmqSocket::Connect(SocketReq, lpszServerClientAddr)
+      
+      If RcReq <> 0
+        PrintN("REQ connect failed: " + ZmqRuntime::Strerror(ZmqRuntime::Errno()))
+      Else
+        Define threadMonitor.i = ZmqHelper::Threadstart(@TestZmqThreadRepMonitorProc(), SocketMonitor)
+        Define threadRep.i = ZmqHelper::Threadstart(@TestZmqThreadRepProc(), SocketRep)
+        Define threadReq.i = ZmqHelper::Threadstart(@TestZmqThreadReqProc(), SocketReq)
+        
+        PrintN("Monitor demo running. Press Enter to stop.")
+        Input()
+        
+        ZmqHelper::Threadclose(threadMonitor)
+        ZmqHelper::Threadclose(threadRep)
+        ZmqHelper::Threadclose(threadReq)
+      EndIf
+      
+      ZmqSocket::Close(SocketReq)
+      ZmqContext::Shutdown(ContextReq)
+    EndIf
+    
+    ZmqSocket::Close(SocketMonitor)
+  EndIf
   
   ZmqSocket::Close(SocketRep)
   ZmqContext::Shutdown(ContextRep)
   
-  ZmqSocket::Close(SocketReq)
-  ZmqContext::Shutdown(ContextReq)
+  CloseConsole()
   
   DllClose()
 EndIf

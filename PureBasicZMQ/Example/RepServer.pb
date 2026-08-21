@@ -17,7 +17,7 @@ CompilerIf #PB_Compiler_Processor = #PB_Processor_x64
   SetCurrentDirectory(lpszCurrentDir + lpszLibZmqDir)
 CompilerElse
   Global lpszLibZmqDir.s = "Library/x86"
-  Global lpszLibZmqDll.s = lpszCurrentDir + lpszLibZmqDir + "/libzmq.dll"  
+  Global lpszLibZmqDll.s = lpszCurrentDir + lpszLibZmqDir + "/libzmq.dll"
   
   SetCurrentDirectory(lpszCurrentDir + lpszLibZmqDir)
 CompilerEndIf
@@ -31,30 +31,35 @@ If hLibrary
   
   Define Context.i = ZmqCtxNew(hLibrary)
   Define Socket.i = ZmqSocket(hLibrary, Context, #ZMQ_REP)
-   
   Define Rc.i = ZmqBind(hLibrary, Socket, lpszServerAddr)
   
-  PrintN("Bind an IP address: " + lpszServerAddr)
-  
-  Define lTotal.l = 0
-  
-  While 1
-    lTotal = lTotal + 1
+  If Rc <> 0
+    PrintN("Bind failed: " + ZmqStrerror(hLibrary, ZmqErrno(hLibrary)))
+  Else
+    PrintN("Bind an IP address: " + lpszServerAddr)
     
-    Define *lpszBuffer = AllocateMemory(32)
-    Define lpszMessage.s = "Hi " + lTotal
+    Define lTotal.l = 0
     
-    ZmqRecv(hLibrary, Socket, *lpszBuffer, MemorySize(*lpszBuffer), 0)
-    
-    Delay(10)
-    
-    PrintN("Received: ")
-    PrintN( PeekS(*lpszBuffer, -1, #PB_UTF8) )
-    
-    ZmqSend(hLibrary, Socket, lpszMessage, Len(lpszMessage), 0)
-    
-    FreeMemory(*lpszBuffer)
-  Wend
+    While 1
+      lTotal = lTotal + 1
+      
+      Define *lpszBuffer = AllocateMemory(256)
+      Define lpszMessage.s = "Hi " + Str(lTotal)
+      Define MessageBytes.i = ZmqRecv(hLibrary, Socket, *lpszBuffer, MemorySize(*lpszBuffer), 0)
+      
+      If MessageBytes = -1
+        PrintN("Recv failed: " + ZmqStrerror(hLibrary, ZmqErrno(hLibrary)))
+      Else
+        PrintN("Received: " + PeekS(*lpszBuffer, MessageBytes, #PB_UTF8))
+        
+        If ZmqSend(hLibrary, Socket, lpszMessage, Len(lpszMessage), 0) = -1
+          PrintN("Send failed: " + ZmqStrerror(hLibrary, ZmqErrno(hLibrary)))
+        EndIf
+      EndIf
+      
+      FreeMemory(*lpszBuffer)
+    Wend
+  EndIf
   
   ZmqClose(hLibrary, Socket)
   ZmqCtxShutdown(hLibrary, Context)
