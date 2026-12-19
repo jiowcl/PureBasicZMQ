@@ -14,7 +14,7 @@ ZMQ Wrapper for PureBasic Programming Language.
 
 ## How to Build  
 
-Building requires PureBasic Compiler and test under Windows 11.  
+Building requires PureBasic Compiler and test under Windows 10/11 or Linux (Ubuntu 26.04).  
 Module features require PureBasic 5.20 and above.
 
 Place `libzmq.dll` under `PureBasicZMQ/Library/x64` or `PureBasicZMQ/Library/x86` (examples resolve the path from the processor).
