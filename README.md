@@ -8,8 +8,8 @@ ZMQ Wrapper for PureBasic Programming Language.
 
 ## Environment  
 
-- Windows 10 above (recommend)  
-- PureBasic 6.0 above (recommend)  
+- Windows 10/11 above (recommend) / Ubuntu 26.04  
+- PureBasic 6.50 above (recommend)  
 - [ZeroMQ](https://github.com/zeromq) (libzmq **4.3.6** API constants; runtime version comes from your DLL)
 
 ## How to Build  
@@ -41,7 +41,7 @@ EndIf
 
 ## Example  
 
-Publisher Server (`ZMQ_PUB` is send-only — do not call `Recv` on it)
+Publisher Server (`ZMQ_PUB` is send-only — do not call `Recv` on it)  
 
 ```purebasic
 EnableExplicit
@@ -154,6 +154,8 @@ If DllOpen(lpszLibZmqDll)
   DllClose()
 EndIf
 ```
+
+On Linux (Ubuntu), you must change the compiler option "Executable format" to "Console" to see the output.  
 
 ## Examples  
 
